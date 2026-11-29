@@ -1,4 +1,4 @@
-# Setu Logistics — free backend hosting (pilot only)
+# Setu Supply Chain Solutions — free backend hosting (pilot only)
 
 This repository already contains the **Java 21 Spring Boot API**, a **Dockerfile** and **PostgreSQL schema**. The frontend is hosted separately by Netlify at **https://setusupplychain.in**.
 
@@ -72,3 +72,13 @@ This guide uses **Render Free (Java Docker service)** + **Neon Free (PostgreSQL)
 | 503, 502 or long loading on first visit | Render Free asleep, waking, exhausted resources or Neon cold start |
 | Login rejected from custom domain | `PUBLIC_ORIGIN` mismatch, wrong password, or cookie/proxy configuration |
 | Data disappears after deployment | Check which Neon project/branch Render uses and whether a new database was connected |
+
+## Trucker SMS registration and sign-in
+
+Configure a Twilio Verify service for SMS and enable delivery to your Indian recipients. Store TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_VERIFY_SERVICE_SID as secrets on the Spring Boot host. SMS delivery is a separate provider service and can incur charges. Set PUBLIC_ORIGIN to the canonical HTTPS frontend origin. Redeploy the API and use the same-origin Netlify proxy for the account cookie.
+
+Open the trucker account from the homepage or truck-owner page, verify a phone, save a name and city, sign out and sign back in. The account shows only that verified phone's profile. Existing private driver trip links continue to handle trip updates. The API applies phone, source-address and global limits to SMS attempts, and stores only hashed session tokens with a one-day expiry.
+
+## Customer acceptance
+
+Share the quotation privately using the broker desk, then mark it as shared. The customer opens the quotation-specific link, reviews the price, route, dates and broker-entered terms, and confirms with their name. The broker then confirms placement. Acceptance records a copy of the quoted terms, timestamp, name and consent version. Possession of the private link authorizes acceptance; it does not verify the signer's legal identity.

@@ -1,4 +1,4 @@
-# Setu Logistics
+# Setu Supply Chain Solutions
 
 English and Hindi freight brokerage for truck owners, customers, drivers and the broker desk. The React and TypeScript frontend is in frontend/. The Java 21 Spring Boot API is in backend/. PostgreSQL stores booking records, private sessions and uploaded documents.
 

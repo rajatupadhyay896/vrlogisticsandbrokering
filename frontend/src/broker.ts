@@ -8,7 +8,7 @@ export function loginView(config:{configured?:boolean}={}){
    <div class="eyebrow">AUTHORISE ACCESS</div><h2>CONTROL THE NETWORK.</h2>
    <p>Contact details, supply availability and quotation margins remain visible only after broker login.</p>
    ${unavailable?`<div class="setup-warning"><strong>Server setup required.</strong><p>The brokerage backend needs its server-side environment variables before live records can be accepted. Set <code>BROKER_ADMIN_PASSWORD</code> (12+ characters) with your hosting provider. Never place these secrets in your frontend or GitHub files.</p></div>`:`<form id="login-form"><div class="field"><label for="broker-password">Broker access password</label><input id="broker-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter private broker password"></div><button class="btn primary" type="submit">Unlock broker desk ↗</button></form>`}
-   <div class="divider"></div><p class="security-copy">Setu Logistics does not publish trucker or customer phone numbers on the public site. Every actual quote is reviewed by a broker before sharing.</p>
+   <div class="divider"></div><p class="security-copy">Setu Supply Chain Solutions does not publish trucker or customer phone numbers on the public site. Every actual quote is reviewed by a broker before sharing.</p>
  </div></div></div>`;
 }
 function toolbar(tabs,active){
@@ -95,8 +95,8 @@ export function applicationsTable(dash){
 export function applicationDetail(dash,a){
  const load=dash.loads.find(x=>x.id===a.loadId);
  const phone=digitsPhone(a.phone);
- const title='Setu Logistics application '+a.id+' for '+a.loadId;
- const note='Hello '+a.contactName+', Setu Logistics regarding your truck application '+a.id+' for '+(load?.origin||'')+' to '+(load?.destination||'')+'.';
+ const title='Setu Supply Chain Solutions application '+a.id+' for '+a.loadId;
+ const note='Hello '+a.contactName+', Setu Supply Chain Solutions regarding your truck application '+a.id+' for '+(load?.origin||'')+' to '+(load?.destination||'')+'.';
  return '<p class="fine">Applicant details are visible only to the broker. Verify the vehicle and available rate before confirming.</p>'+
   details([['Application',a.id],['Customer load',a.loadId],['Pickup → destination',(load?.origin||'—')+' → '+(load?.destination||'—')],
    ['Supplier',a.company||a.contactName],['Contact person',a.contactName],['Phone',a.phone],['Email',a.email||'—'],
@@ -132,7 +132,7 @@ const contactActions=(phone,email,subject,note)=>'<div class="inline-actions" st
  (phone?'<a class="btn small" target="_blank" rel="noopener noreferrer" href="'+esc(whatsapp(phone,note))+'">WhatsApp ↗</a>':'')+
  (phone?'<a class="btn small" href="tel:+'+esc(digitsPhone(phone))+'">Call ☎</a>':'')+'</div>';
 export function loadDetail(l){
- const note='Hello '+l.contactName+', regarding your Setu Logistics load request '+l.id+' ('+l.origin+' to '+l.destination+').';
+ const note='Hello '+l.contactName+', regarding your Setu Supply Chain Solutions load request '+l.id+' ('+l.origin+' to '+l.destination+').';
  return '<p class="fine">Customer details are private. Contact them only for an operationally relevant quote or booking follow-up.</p>'+
  details([['Reference',l.id],['Company',l.company||'Not provided'],['Contact person',l.contactName],
   ['Phone',l.phone],['Email',l.email||'Not provided'],['Origin',l.origin],['Destination',l.destination],
@@ -142,7 +142,7 @@ export function loadDetail(l){
  contactActions(l.phone,l.email,'Your freight request · '+l.id,note);
 }
 export function truckDetail(t,documents=[]){
- const note='Hello '+t.contactName+', Setu Logistics checking availability of your '+t.feet+' ft / '+t.capacityMt+' MT truck ('+t.id+').';
+ const note='Hello '+t.contactName+', Setu Supply Chain Solutions checking availability of your '+t.feet+' ft / '+t.capacityMt+' MT truck ('+t.id+').';
  return '<p class="fine">The following information is only visible to the broker. Verify owner, vehicle documents and insurance before dispatch.</p>'+
  details([['Truck listing',t.id],['Owner / fleet',t.company||'Not provided'],['Contact person',t.contactName],
   ['Phone',t.phone],['Email',t.email||'Not provided'],['Current location',t.origin],['Preferred destination',t.destination||'Flexible'],
@@ -180,9 +180,10 @@ export function manualQuoteForm(dash,loadId,truckId){
  '<div class="form-actions">'+btn('Save quotation draft ↗','quote-submit','','btn primary')+'</div></form>';
 }
 export function quoteMessage(q,l,lang='en'){
+ const agreementLink=q.agreementToken?location.origin+location.pathname+'#agreement/'+q.agreementToken:'';
  const rate=Number(q.customerRate).toLocaleString('en-IN');
  if(lang==='hi')return [
-  'SETU LOGISTICS — माल ढुलाई का कोटेशन '+q.id,
+  'SETU SUPPLY CHAIN SOLUTIONS — माल ढुलाई का कोटेशन '+q.id,
   'लोड नंबर: '+l.id,
   'लोडिंग की जगह: '+l.origin,
   'अनलोडिंग की जगह: '+l.destination,
@@ -194,10 +195,11 @@ export function quoteMessage(q,l,lang='en'){
   'भाड़े की शर्तें: '+(q.terms||'बात करके तय होंगी'),
   'अतिरिक्त जानकारी: '+(q.notes||'—'),
   'ट्रक की उपलब्धता, अंतिम पुष्टि और लिखित सहमति के बाद ही बुकिंग पक्की होगी।',
-  'Setu Logistics'
- ].join('\n');
+  agreementLink,
+  'Setu Supply Chain Solutions'
+ ].filter(Boolean).join('\n');
  return [
-  'SETU LOGISTICS — FREIGHT QUOTATION '+q.id,
+  'SETU SUPPLY CHAIN SOLUTIONS — FREIGHT QUOTATION '+q.id,
   'Load ref: '+l.id,
   'Origin: '+l.origin,
   'Destination: '+l.destination,
@@ -209,8 +211,9 @@ export function quoteMessage(q,l,lang='en'){
   'Freight terms: '+(q.terms||'To be agreed in writing'),
   'Remarks: '+(q.notes||'—'),
   'Subject to truck availability, final confirmation and written agreement.',
-  'Setu Logistics'
- ].join('\n');
+  agreementLink,
+  'Setu Supply Chain Solutions'
+ ].filter(Boolean).join('\n');
 }
 export function shareQuote(q,l,t,quoteLang='en'){
  const message=quoteMessage(q,l,quoteLang);
@@ -221,10 +224,11 @@ export function shareQuote(q,l,t,quoteLang='en'){
  '</div></div><div class="quote-preview" style="margin-top:12px">'+esc(message)+'</div>'+
  '<div class="form-actions">'+
  btn('Copy quotation','copy-quote','data-id="'+esc(q.id)+'"','btn')+
- (l.email?'<a class="btn primary" href="'+esc(mailto(l.email,(quoteLang==='hi'?'माल ढुलाई का कोटेशन ':'Freight quotation ')+q.id+' | Setu Logistics',message))+'">Open email draft ↗</a>':'')+
+ (l.email?'<a class="btn primary" href="'+esc(mailto(l.email,(quoteLang==='hi'?'माल ढुलाई का कोटेशन ':'Freight quotation ')+q.id+' | Setu Supply Chain Solutions',message))+'">Open email draft ↗</a>':'')+
  '<a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+esc(whatsapp(l.phone,message))+'">Open WhatsApp draft ↗</a>'+
  '<a class="btn small" href="tel:+'+esc(digitsPhone(l.phone))+'">Call customer ☎</a></div>'+
  '<p class="fine" style="margin-top:13px">These actions open drafts or copy text. They do <strong>not</strong> send any message automatically. Mark as sent only after you actually share the quote. Truck owner buy-rate is deliberately excluded.</p>'+
  (q.status==='draft'?'<div class="form-actions">'+btn('Mark as shared','quote-status','data-id="'+esc(q.id)+'"','btn light')+'</div>':'')+
+ (q.customerAgreement?'<p class="fine">Accepted by '+esc(q.customerAgreement.name)+' · '+esc(q.customerAgreement.at)+'</p>':'')+
  (q.status==='sent'?'<div class="form-actions">'+btn('Customer accepted — confirm placement','quote-accept','data-id="'+esc(q.id)+'"','btn primary')+btn('Customer declined','quote-decline','data-id="'+esc(q.id)+'"','btn danger')+'</div>':'');
 }

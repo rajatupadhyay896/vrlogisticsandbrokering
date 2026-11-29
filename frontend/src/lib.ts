@@ -62,14 +62,14 @@ export async function api(path:string,options:RequestInit={}){
   try{
     result=await fetch(API+path,{credentials:'same-origin',headers:{...(options.body?{'Content-Type':'application/json'}:{}),...options.headers},...options});
   }catch{
-    throw Error(t('Cannot connect to the Setu Logistics server. Check deployment and internet access.'));
+    throw Error(t('Cannot connect to the Setu Supply Chain Solutions server. Check deployment and internet access.'));
   }
   let payload;
   try{payload=await result.json()}catch{throw Error(t('Server returned an unexpected response.'));}
   if(!result.ok)throw Error(t(payload.error||'Request failed.'));
   return payload;
 }
-export const faqSide=(title,description,items)=>'<aside class="surface"><div class="info-side"><h3>'+title+'</h3><p>'+description+'</p><div class="checklist">'+items.map(([t,d])=>'<div class="check-item"><span class="check">✓</span><div><b>'+t+'</b>'+d+'</div></div>').join('')+'</div><div class="divider"></div><div class="safety-note">Setu Logistics confirms rates and truck placements individually. Submitting information does not guarantee a booking or create a binding quotation.</div></div></aside>';
+export const faqSide=(title,description,items)=>'<aside class="surface"><div class="info-side"><h3>'+title+'</h3><p>'+description+'</p><div class="checklist">'+items.map(([t,d])=>'<div class="check-item"><span class="check">✓</span><div><b>'+t+'</b>'+d+'</div></div>').join('')+'</div><div class="divider"></div><div class="safety-note">Setu Supply Chain Solutions confirms rates and truck placements individually. Submitting information does not guarantee a booking or create a binding quotation.</div></div></aside>';
 export const digitsPhone=v=>{const p=onlyNumbers(v).slice(0,15);return p.length===10?'91'+p:p;};
 export const whatsapp = (phone,text) => 'https://wa.me/'+digitsPhone(phone)+'?text='+encodeURIComponent(text);
 export const mailto = (email,subject,text) => 'mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);

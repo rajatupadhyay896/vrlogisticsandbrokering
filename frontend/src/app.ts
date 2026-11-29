@@ -2,6 +2,7 @@ import {createElement} from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import {Services,Tracking} from './Services';
+import {TruckerAccount,BookingAgreement} from './BookingAccess';
 import {Landing} from './Landing';
 import {HomeGuide} from './HomeGuide';
 import {api,esc,toast,copy,message,VEHICLE_PRESETS} from './lib.js';
@@ -11,7 +12,7 @@ import {findLoads,selectLoads,loadCards,applicationForm} from './load-market.js'
 import {loginView,brokerView,loadDetail,truckDetail,matchingView,manualQuoteForm,shareQuote,quoteMessage,applicationDetail} from './broker.js';
 import {driverEntry,driverView,driverRequestForm,fileForm,tripDetail,paymentForm} from './operations.js';
 
-const pages=new Set(['home','find-trucks','find-loads','list-truck','post-load','broker','driver','track','transporters','truck-owners']);
+const pages=new Set(['home','find-trucks','find-loads','list-truck','post-load','broker','driver','track','transporters','truck-owners','account']);
 const app=document.querySelector('#app');
 const state={page:'home',board:null,config:null,dash:null,adminTab:'overview',search:'',body:'all',busy:false,modal:null,quoteLang:'en',driverToken:'',driver:null,loadSearch:'',loadBody:'all'};
 const pageRoot=createRoot(app);
@@ -35,7 +36,7 @@ function render(){
  if(state.page==='post-load')markup=formLoad(state.board?.trucks.find(truck=>location.hash==='#post-load/'+truck.id));
  if(state.page==='broker')markup=state.dash?brokerView(state.dash,state.adminTab):loginView(state.config||{});
  if(state.page==='driver')markup=state.driverToken?driverView(state.driver,state.driverToken):driverEntry();
- flushSync(()=>pageRoot.render(createElement('div',{key:++viewVersion},state.page==='home'?createElement(Landing,{loads:state.board?.loads?.length||0,trucks:state.board?.trucks?.length||0,connected:!!state.board}):state.page==='track'?createElement(Tracking,{token:location.hash.startsWith('#track/')?location.hash.slice(7):''}):['truck-owners','transporters'].includes(state.page)?createElement(Services,{owner:state.page==='truck-owners',board:state.board}):null,createElement('div',{dangerouslySetInnerHTML:{__html:markup}}),state.page==='home'?createElement(HomeGuide):null)));
+ flushSync(()=>pageRoot.render(createElement('div',{key:++viewVersion},state.page==='account'?createElement(TruckerAccount):state.page==='agreement'?createElement(BookingAgreement,{token:location.hash.slice(11)}):state.page==='home'?createElement(Landing):state.page==='track'?createElement(Tracking,{token:location.hash.startsWith('#track/')?location.hash.slice(7):''}):['truck-owners','transporters'].includes(state.page)?createElement(Services,{owner:state.page==='truck-owners',board:state.board}):null,createElement('div',{dangerouslySetInnerHTML:{__html:markup}}),state.page==='home'?createElement(HomeGuide):null)));
  localize(app);
 }
 async function refreshAdmin(options:{silent?:boolean}={}){
@@ -58,7 +59,7 @@ async function refreshAdmin(options:{silent?:boolean}={}){
 async function navigate(){
  if(state.modal)closeModal();
  const raw=decodeURIComponent((location.hash||'#home').replace(/^#\/?/,''));
- state.page=raw.startsWith('post-load/')?'post-load':raw.startsWith('track/')?'track':raw.startsWith('driver/')?'driver':pages.has(raw)?raw:'home';
+ state.page=raw.startsWith('agreement/')?'agreement':raw.startsWith('post-load/')?'post-load':raw.startsWith('track/')?'track':raw.startsWith('driver/')?'driver':pages.has(raw)?raw:'home';
  state.driverToken=state.page==='driver'&&raw.startsWith('driver/')?raw.slice(7):'';
  document.querySelector('#nav').classList.remove('open');
  document.querySelector<HTMLButtonElement>('#menu-toggle').setAttribute('aria-expanded','false');
@@ -202,7 +203,7 @@ async function submitPublic(type,form){
   const target=document.querySelector(type==='truck'?'#truck-form-area':'#load-form-area');
   const reference=esc(result.reference);
   target.innerHTML=message(type==='truck'?'Truck availability submitted.':'Load requirement submitted.',
-   'Your reference: <strong>'+reference+'</strong>. The Setu Logistics desk can now review it. Submission is not a confirmed booking.')+
+   'Your reference: <strong>'+reference+'</strong>. The Setu Supply Chain Solutions desk can now review it. Submission is not a confirmed booking.')+
     '<div class="form-actions"><a class="btn" href="#home" data-page="home">Back to home ↗</a><a class="btn primary" data-new-submission href="#'+(type==='truck'?'list-truck':'post-load')+'" data-page="'+(type==='truck'?'list-truck':'post-load')+'">Submit another ↗</a></div>';
   localize(target);
   toast('Reference '+result.reference+' saved.');
@@ -226,7 +227,7 @@ async function submitLoadApplication(form){
  try{
   const result=await api('public/applications',{method:'POST',body:JSON.stringify(body)});
   modal('Application received',result.reference,
-   message('Your truck application was sent.','Reference: <strong>'+esc(result.reference)+'</strong>. Setu Logistics will review your vehicle and contact you before any booking is confirmed.')+
+   message('Your truck application was sent.','Reference: <strong>'+esc(result.reference)+'</strong>. Setu Supply Chain Solutions will review your vehicle and contact you before any booking is confirmed.')+
    '<p class="fine" style="margin-top:16px">Please keep this reference number. You can also call the dispatch desk at <a class="call-number" href="tel:+917738103505">+91 7738103505</a>.</p>',
    '<button class="btn primary" data-action="close-modal">Back to available loads</button>',true);
   toast('Application '+result.reference+' received.');
@@ -264,7 +265,7 @@ function share(id,lang=null){
  if(!q||!l||!t){toast('Quotation record is unavailable.');return;}
  if(lang===null)state.quoteLang=getLanguage();
  else state.quoteLang=lang==='hi'?'hi':'en';
- modal('Share customer quotation',q.id+' · Setu Logistics',shareQuote(q,l,t,state.quoteLang));
+ modal('Share customer quotation',q.id+' · Setu Supply Chain Solutions',shareQuote(q,l,t,state.quoteLang));
 }
 async function submitQuote(form){
  if(!state.dash)return;
@@ -356,7 +357,7 @@ document.addEventListener('click',async e=>{
  if(action==='driver-file'){openDocumentForm({driver:true});return;}
  if(action==='driver-request'){
   const type=btn.dataset.type;
-  modal(type==='halt'?'Report an en-route halt':'Request a freight payment','Submit to the Setu Logistics dispatcher.',driverRequestForm(type));
+  modal(type==='halt'?'Report an en-route halt':'Request a freight payment','Submit to the Setu Supply Chain Solutions dispatcher.',driverRequestForm(type));
   return;
  }
  if(action==='logout'){await logout();return;}

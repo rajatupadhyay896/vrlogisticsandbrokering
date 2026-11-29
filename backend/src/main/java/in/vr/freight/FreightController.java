@@ -59,7 +59,7 @@ public class FreightController extends Records {
     check(ok, "Sign in to access brokerage records.", 401);
   }
 
-  private static void origin(HttpServletRequest req) {
+  static void origin(HttpServletRequest req) {
     String value = req.getHeader("Origin");
     if (value == null) return;
     try {
@@ -73,7 +73,7 @@ public class FreightController extends Records {
     }
   }
 
-  private ObjectNode body(HttpServletRequest req, int max) throws IOException {
+  static ObjectNode body(HttpServletRequest req, int max) throws IOException {
     check(
         req.getContentType() != null
             && req.getContentType().toLowerCase(Locale.ROOT).startsWith("application/json"),
@@ -126,7 +126,13 @@ public class FreightController extends Records {
         .body(
             req.getRequestURI().endsWith("health")
                 ? obj("status", "ok", "configured", configured())
-                : obj("app", "Setu Logistics", "version", 1, "configured", configured()));
+                : obj(
+                    "app",
+                    "Setu Supply Chain Solutions",
+                    "version",
+                    1,
+                    "configured",
+                    configured()));
   }
 
   private void ready() {
@@ -457,6 +463,66 @@ public class FreightController extends Records {
                       id,
                       approved ? "Broker reviewed vehicle document" : "Document review withdrawn");
                   return pick(truck, "id documentReviewedAt");
+                }));
+  }
+
+  private ObjectNode agreementQuote(ObjectNode db, String token) {
+    check(token.matches("[A-Za-z0-9_-]{25,60}"), "Agreement unavailable.", 404);
+    ObjectNode quote = find(db, "quotes", "agreementToken", token);
+    check(
+        quote != null && in(s(quote, "status"), "sent", "accepted"), "Agreement unavailable.", 404);
+    return quote;
+  }
+
+  private ObjectNode agreementDetails(ObjectNode db, ObjectNode q) {
+    ObjectNode details = pick(q, "id customerRate terms notes validUntil");
+    details.setAll(
+        pick(
+            need(db, "loads", s(q, "loadId")),
+            "origin destination loadingDate material feet weightMt"));
+    return details;
+  }
+
+  @GetMapping("/public/agreements/{token}")
+  ResponseEntity<?> agreement(@PathVariable String token) {
+    ObjectNode db = records(false), q = agreementQuote(db, token);
+    return result(200)
+        .body(obj("quote", agreementDetails(db, q), "accepted", q.has("customerAgreement")));
+  }
+
+  @Transactional
+  @PostMapping("/public/agreements/{token}")
+  ResponseEntity<?> agree(@PathVariable String token, HttpServletRequest req) throws IOException {
+    origin(req);
+    ObjectNode input = body(req, 4000);
+    String name = field(input, "name", 100);
+    check(
+        input.path("agree").isBoolean() && input.path("agree").asBoolean() && name.length() >= 2,
+        "Enter your name and confirm acceptance.");
+    return result(200)
+        .body(
+            change(
+                db -> {
+                  ObjectNode q = agreementQuote(db, token);
+                  if (!q.has("customerAgreement")) {
+                    check(
+                        s(q, "status").equals("sent") && s(q, "validUntil").compareTo(today()) >= 0,
+                        "Quotation expired or closed.",
+                        409);
+                    q.set(
+                        "customerAgreement",
+                        obj(
+                            "name",
+                            name,
+                            "at",
+                            now(),
+                            "version",
+                            "booking-v1",
+                            "quote",
+                            agreementDetails(db, q)));
+                    event(db, "quote", s(q, "id"), "Customer accepted booking terms");
+                  }
+                  return obj("accepted", true);
                 }));
   }
 }

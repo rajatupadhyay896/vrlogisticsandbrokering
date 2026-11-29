@@ -3,7 +3,7 @@ import {getLanguage,t} from './i18n';
 import {api} from './lib';
 
 const subscribe=(callback:()=>void)=>{window.addEventListener('setu-language',callback);return ()=>window.removeEventListener('setu-language',callback);};
-function useWords(){
+export function useWords(){
   const lang=useSyncExternalStore(subscribe,getLanguage);
   return (en:string,hi:string)=>lang==='hi'?hi:en;
 }
@@ -16,7 +16,7 @@ export function Services({owner,board}:{owner:boolean;board:Board|null}){
   return <section className="service-desk container" data-react-i18n="">
     <header><h1>{owner?w('For truck owners','ट्रक मालिकों के लिए'):w('For transporters','ट्रांसपोर्टरों के लिए')}</h1>
     <p>{owner?w('Find freight for your next leg, agree the rate with the broker and send delivery paperwork from the road.','अगले सफर के लिए लोड खोजें, ब्रोकर से भाड़ा तय करें और रास्ते से डिलीवरी की रसीद भेजें।'):w('Find capacity for a dispatch. Share your loading date and vehicle requirement so the freight desk can confirm placement and price.','माल भेजने के लिए ट्रक खोजें। लोडिंग की तारीख और गाड़ी की ज़रूरत बताएँ ताकि ब्रोकर उपलब्धता और भाड़ा तय कर सके।')}</p>
-    <div className="inline-actions"><a className="btn primary" href={owner?'#list-truck':'#post-load'}>{owner?w('List your truck','अपना ट्रक दर्ज करें'):w('Request a truck','ट्रक माँगें')}</a>
+    <div className="inline-actions">{owner&&<a className="btn" href="#account">{w('Trucker account','ट्रक मालिक का खाता')}</a>}<a className="btn primary" href={owner?'#list-truck':'#post-load'}>{owner?w('List your truck','अपना ट्रक दर्ज करें'):w('Request a truck','ट्रक माँगें')}</a>
     <a className="btn" href={owner?'#driver':'#track'}>{owner?w('Open driver portal','ड्राइवर पोर्टल खोलें'):w('Track a shipment','खेप की स्थिति देखें')}</a></div></header>
     <section className="surface surface-body"><h2>{owner?w('Find a load by route','रूट के हिसाब से लोड खोजें'):w('Find a truck by route','रूट के हिसाब से ट्रक खोजें')}</h2>
     <div className="route-inputs"><label>{w('From','कहाँ से')}<input value={from} onChange={e=>setFrom(e.target.value)}/></label>
@@ -28,7 +28,7 @@ export function Services({owner,board}:{owner:boolean;board:Board|null}){
     {owner?<button className="btn small" data-action="apply-load" data-id={row.id}>{w('Apply for load','लोड के लिए आवेदन करें')}</button>:<a className="btn small" href={'#post-load/'+row.id}>{w('Request a quotation','भाड़ा पूछें')}</a>}</article>)}</section>
     <details><summary>{w('How is the freight rate confirmed?','भाड़ा कैसे तय होता है?')}</summary><p>{w('The broker checks the vehicle and loading requirement, then shares a quotation for acceptance before creating the trip.','ब्रोकर गाड़ी और लोड की ज़रूरत जाँचकर भाव भेजता है। भाव मंज़ूर होने के बाद ट्रिप बनती है।')}</p></details>
     <details><summary>{w('What happens after dispatch?','गाड़ी निकलने के बाद क्या होता है?')}</summary><p>{w('The driver can send a location update, upload proof of delivery and request payment. Customers can view milestones using their tracking link.','ड्राइवर अपनी लोकेशन भेज सकता है, डिलीवरी की रसीद अपलोड कर सकता है और भुगतान माँग सकता है। ग्राहक अपने लिंक से खेप की स्थिति देख सकते हैं।')}</p></details>
-    <div className="inline-actions"><a href="tel:+917738103505">{w('Call dispatch','डिस्पैच टीम से बात करें')} · +91 7738103505</a><a href="mailto:setulogistics@outlook.com">setulogistics@outlook.com</a></div></section>;
+    <div className="inline-actions"><a href="tel:+917738103505">{w('Call dispatch','डिस्पैच टीम से बात करें')} · +91 7738103505</a><a href="mailto:setusupplychain@outlook.com">setusupplychain@outlook.com</a></div></section>;
 }
 const stages={assigned:'Vehicle assigned',loaded:'Loaded',in_transit:'On the way',delivered:'Unloaded',pod_submitted:'POD submitted',pod_accepted:'POD accepted',closed:'Closed'};
 type Snapshot={id:string;origin:string;destination:string;status:string;checkIn?:{location:string;at:string};milestones:{at:string;status:string}[]};

@@ -280,6 +280,7 @@ class Market extends Records {
             field(b, "notes", 500),
             "createdAt",
             now());
+    q.put("agreementToken", Trips.token());
     state(q, "draft");
     state(l, "quoted");
     db.withArray("quotes").add(q);
@@ -345,6 +346,10 @@ class Market extends Records {
             "Invalid quote status transition.",
             409);
         if (v.equals("accepted")) {
+          check(
+              r.has("customerAgreement"),
+              "Customer must first accept the private booking agreement.",
+              409);
           ObjectNode t = need(db, "trucks", s(r, "truckId")), l = need(db, "loads", s(r, "loadId"));
           check(
               s(t, "status").equals("available")

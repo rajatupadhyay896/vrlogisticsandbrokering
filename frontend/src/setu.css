@@ -103,3 +103,9 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
 .site-wrap :is(.page-heading,.section-head,.feature-card,.empty) p{max-width:none}
 
 .section .empty p + .btn,.portal .empty p + .btn{margin-top:1rem}
+
+.site-header .setu-mark{width:clamp(74px,8vw,100px);height:auto;display:block}
+.account-form{display:grid;gap:1rem;max-width:34rem}
+.account-form input,.account-form button{font:inherit}
+.account-form .agreement-check{display:flex;align-items:flex-start;gap:.75rem}
+.account-form .agreement-check input{width:auto;min-height:0;margin-top:.3rem}
