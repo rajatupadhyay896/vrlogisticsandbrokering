@@ -1,5 +1,20 @@
 import {useWords} from './Services';
 
+const serviceGroups = [
+  {title:['Send Freight','माल भेजें'],links:[
+    ['find-trucks','Find Trucks','ट्रक खोजें'],['post-load','Post a Load','माल की जानकारी दें'],
+    ['transporters','Find Trucks by Route','रूट के हिसाब से ट्रक खोजें'],['track','Track a Shipment','माल की स्थिति देखें']
+  ]},
+  {title:['Run Your Truck','ट्रक मालिकों के लिए'],links:[
+    ['find-loads','Find Loads','लोड खोजें'],['list-truck','List Your Truck','अपना ट्रक दर्ज करें'],
+    ['truck-owners','Find a Return Load','वापसी का लोड खोजें'],['account','Trucker Account','ट्रक मालिक का खाता']
+  ]},
+  {title:['Operations','संचालन'],links:[
+    ['warehouse','Warehouse & Labour','गोदाम और श्रमिक'],['driver','Driver Updates','ड्राइवर अपडेट'],
+    ['broker','Broker Sign-In','ब्रोकर लॉग इन']
+  ]}
+] as const;
+
 export function Landing(){
   const w=useWords();
   return <div className="home-entry container" data-react-i18n="">
@@ -15,10 +30,13 @@ export function Landing(){
       </div>
       <div className="freight-photo"><img src="/warehouse-freight.webp" width="1536" height="1024" fetchPriority="high" alt=""/></div>
     </section>
-    <nav className="home-desks" aria-label={w('Service directories','सेवाएँ')}>
-      <div><h2>{w('For transporters','ट्रांसपोर्टरों के लिए')}</h2><a href="#transporters">{w('Find a truck by route','रूट के हिसाब से ट्रक खोजें')}</a><a href="#track">{w('Track a shipment','माल की स्थिति देखें')}</a></div>
-      <div><h2>{w('For truck owners','ट्रक मालिकों के लिए')}</h2><a href="#find-loads">{w('Find loads','लोड खोजें')}</a><a href="#truck-owners">{w('Find a return load','वापसी का लोड खोजें')}</a><a href="#list-truck">{w('List your truck','अपना ट्रक दर्ज करें')}</a><a href="#account">{w('Trucker account','ट्रक मालिक का खाता')}</a></div>
-      <div><h2>{w('For warehouse operators','गोदाम संचालकों के लिए')}</h2><a href="#warehouse">{w('Explore staffing & handling','कर्मचारी और लोडिंग सेवाएँ देखें')}</a></div>
+    <nav className="service-directory" aria-labelledby="directory-title">
+      <h2 id="directory-title">{w('All Services','सभी सेवाएँ')}</h2>
+      <div className="directory-groups">{serviceGroups.map(({title,links})=>
+        <section key={title[0]}><h3>{w(title[0],title[1])}</h3><ul>{links.map(([page,en,hi])=>
+          <li key={page}><a href={'#'+page}>{w(en,hi)}</a></li>
+        )}</ul></section>
+      )}</div>
     </nav>
   </div>;
 }

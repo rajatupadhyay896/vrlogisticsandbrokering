@@ -152,11 +152,6 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
 @media(max-width:719px){.entry-actions{display:grid;grid-template-columns:1fr}}
 .freight-photo{height:clamp(145px,37vw,240px)}
 .freight-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
-.home-desks{display:grid;margin-top:1rem;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.home-desks>div{padding:clamp(16px,2vw,28px);border-bottom:1px solid var(--line)}
-.home-desks>div:last-child{background:#f5faed;border:0}
-.home-desks h2{font-size:1.32rem;text-transform:none;margin:0 0 .4rem}
-.home-desks a{display:inline-block;color:#245d3e;font-weight:600;text-decoration:underline;text-underline-offset:4px;margin-right:1.3rem;padding:7px 0}
 .warehouse{max-width:1200px}
 .warehouse header{background:#123828;border:0;border-radius:16px;padding:clamp(24px,4vw,56px)}
 .warehouse header :is(h1,p){color:white}
@@ -173,8 +168,6 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
   .freight-intro{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
   .freight-photo{height:auto;position:relative;min-height:315px}
   .freight-photo img{position:absolute;inset:0}
-  .home-desks{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .home-desks>div{border:0;border-right:1px solid var(--line)}
 }
 
 /* The brand colours follow the same roles across both languages and all portals. */
@@ -190,7 +183,6 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
 .freight-intro .btn.primary:hover{background:#10774c;border-color:white}
 .freight-intro .btn:focus-visible{outline-color:#ffae5c}
 .warehouse-sections section{border-top:3px solid var(--setu-orange)}
-.home-desks>div:last-child{background:#fff5eb}
 @media(max-width:959px){
   .freight-intro{grid-template-columns:1fr}
   .freight-photo{height:auto;min-height:0;aspect-ratio:2.3;position:static}
@@ -211,3 +203,13 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
   .footer-main>div:first-child{grid-column:1/-1}
 }
 @media(max-width:500px){.footer-main{grid-template-columns:minmax(0,1fr)}}
+
+.service-directory{margin-top:clamp(20px,3vw,40px)}
+.service-directory h2{margin:0 0 12px;font-size:clamp(1.5rem,3vw,2.25rem);text-transform:none}
+.directory-groups{display:grid;gap:12px}
+.directory-groups section{min-width:0;padding:16px;border:1px solid var(--line);border-radius:10px}
+.directory-groups h3{margin:0 0 8px;color:var(--setu-green);font-size:1.15rem;text-transform:none}
+.directory-groups ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;gap:6px;padding:0;margin:0}
+.directory-groups a{display:flex;align-items:center;min-height:44px;height:100%;padding:8px 10px;background:#f2f7f3;border-radius:5px;font-size:1rem;line-height:1.35;font-weight:600;color:#16472e}
+.directory-groups a:hover{background:#e2efe5;text-decoration:underline}
+@media(min-width:850px){.directory-groups{grid-template-columns:repeat(3,minmax(0,1fr))}}
