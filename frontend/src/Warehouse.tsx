@@ -36,7 +36,7 @@ export function Warehouse(){
     <form onSubmit={enquire} className="warehouse-form">{fields.map(([key,en,hi])=>{
       const required=['company','contact','site','phone','work'].includes(key);
       return <label key={key}>{w(en,hi)}{required?' *':''}{key==='notes'?<textarea name={key} rows={3} maxLength={500}/>:<input name={key} required={required} type={key==='phone'?'tel':key==='start'?'date':'text'} maxLength={180}/>}</label>;
-    })}<div className="inline-actions"><button className="btn primary" type="submit">{w('Open email draft','ईमेल तैयार करें')}</button><a href="tel:+917738103505">+91 7738103505</a></div></form>
+    })}<div className="inline-actions"><button className="btn primary" type="submit">{w('Open email draft','ईमेल तैयार करें')}</button><a className="btn" href="tel:+917738103505">{w('Call','फ़ोन करें')} +91 7738103505</a></div></form>
     {draft&&<p role="status">{w('Send the draft from your email app. If it did not open, contact','अपने ईमेल ऐप में ड्राफ़्ट खोलकर भेजें। अगर ऐप नहीं खुला, तो इस पते पर लिखें')} <a href={'mailto:'+email}>{email}</a>.</p>}</section>
   </div>;
 }

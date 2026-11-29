@@ -114,10 +114,17 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
 .warehouse-sections section{border-top:3px solid var(--accent,#a8fb35);padding-top:1rem}
 .warehouse-form label{display:grid;align-content:start;gap:.45rem}
 .warehouse-form :is(input,textarea){width:100%;font:inherit}
-.warehouse .inline-actions{grid-column:1/-1}
+.warehouse-form label:has(textarea),.warehouse-form .inline-actions{grid-column:1/-1}
+.warehouse-form .inline-actions{align-items:center;gap:.75rem}
+.warehouse-form .inline-actions .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:0}
+.warehouse-form input{height:3rem}
+@media(max-width:35rem){
+  .warehouse-form .inline-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+}
 @media(min-width:48rem){
   .warehouse-sections{grid-template-columns:repeat(3,minmax(0,1fr))}
   .warehouse-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .warehouse-form label{grid-row:span 2;grid-template-rows:subgrid}
 }
 
 .site-header .warehouse-shortcut{display:none}
@@ -193,3 +200,18 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
   .freight-photo{height:auto;min-height:0;aspect-ratio:2.3;position:static}
   .freight-photo img{position:static;object-position:50% 54%}
 }
+
+/* Shared action rows keep plain contact links level with adjacent buttons. */
+.inline-actions,.section-head{align-items:center}
+.site-wrap .mobile-load-filters{align-items:end}
+.mobile-load-filters :is(input,select){height:3rem}
+.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:start;gap:2rem}
+.footer-main strong{line-height:1.25;letter-spacing:normal}
+.footer-group{display:grid;justify-items:start;align-content:start;gap:.35rem;font-style:normal;min-width:0}
+.footer-group h2{font-size:1.125rem;line-height:1.4;margin:0 0 .4rem;text-transform:none}
+.footer-group a{overflow-wrap:anywhere}
+@media(max-width:800px){
+  .footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+  .footer-main>div:first-child{grid-column:1/-1}
+}
+@media(max-width:500px){.footer-main{grid-template-columns:minmax(0,1fr)}}

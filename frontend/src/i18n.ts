@@ -1,5 +1,8 @@
 /* Setu Supply Chain Solutions bilingual interface. Static English source remains the canonical UI and data schema. */
 const translations = {
+  "Search trucks by route or capacity":"रूट या क्षमता के हिसाब से ट्रक खोजें",
+  "Contact":"संपर्क",
+  "Services":"सेवाएँ",
   "Warehouse & Labour":"गोदाम और श्रमिक",
   "Apply using your truck details. Customer contacts remain private and booking is confirmed by the brokerage team.":"अपनी गाड़ी की जानकारी देकर आवेदन करें। ग्राहक का संपर्क नंबर गोपनीय रहता है। बुकिंग की पुष्टि सेतु की टीम करेगी।",
   "BROKERAGE ADMINISTRATION":"ब्रोकर के लिए",
