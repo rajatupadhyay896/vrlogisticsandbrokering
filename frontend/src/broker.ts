@@ -3,7 +3,7 @@ import {esc,rupees,fmt,field,btn,pageHeader,chip,percent,inDays,BODIES,mailto,wh
 
 export function loginView(config:{configured?:boolean}={}){
  const unavailable = config.configured===false;
- return pageHeader('BROKERAGE ADMINISTRATION','THE <span>BROKER DESK.</span>','One private operations desk for truck availability, customer load requests, matching and freight quotations.')+
+ return pageHeader('BROKERAGE ADMINISTRATION','<span>THE BROKER DESK.</span>','One private operations desk for truck availability, customer load requests, matching and freight quotations.')+
  `<div class="container portal"><div class="surface broker-login"><div class="surface-body">
    <div class="eyebrow">AUTHORISE ACCESS</div><h2>CONTROL THE NETWORK.</h2>
    <p>Contact details, supply availability and quotation margins remain visible only after broker login.</p>
@@ -69,7 +69,7 @@ function summaryView(dash){
  return '<div class="two-pane"><div class="surface"><div class="surface-head"><div><h3>Latest customer requests</h3><p>Start by checking matches and preparing customer rates.</p></div>'+btn('Open load desk →','admin-tab','data-tab="loads"','btn small')+'</div>'+
  table(['Load','Route','Material','State'],dash.loads.slice(0,6).map(l=>'<tr><td>'+esc(l.id)+'</td><td><strong>'+esc(l.origin)+' → '+esc(l.destination)+'</strong></td><td>'+esc(l.weightMt)+' MT · '+esc(l.material)+'</td><td>'+chip(l.status)+'</td></tr>'))+
  '</div><div class="surface"><div class="surface-head"><div><h3>Operations activity</h3><p>Recent incoming requests and actions.</p></div></div><div class="surface-body">'+eventsPanel(dash)+'</div></div></div>'+
- '<div class="section" style="padding-bottom:0"><div class="section-head"><div><div class="eyebrow">WORK QUEUE</div><h2>YOUR NEXT <span>MOVES.</span></h2></div><p>'+pending+' unquoted customer request(s) · '+ready+' trucks currently available.</p></div></div>'+
+ '<div class="section" style="padding-bottom:0"><div class="section-head"><div><div class="eyebrow">WORK QUEUE</div><h2><span>YOUR NEXT MOVES.</span></h2></div><p>'+pending+' unquoted customer request(s) · '+ready+' trucks currently available.</p></div></div>'+
  '<div class="feature-grid"><article class="feature-card"><div class="feature-icon">▤</div><h3>Review incoming loads</h3><p>Inspect weight, vehicle length, body type, dates and origin before you quote.</p>'+btn('Open loads','admin-tab','data-tab="loads"','btn text')+'</article>'+
  '<article class="feature-card"><div class="feature-icon">▰</div><h3>Match available trucks</h3><p>Browse the truck network and compare eligible capacity. Owner details stay private.</p>'+btn('Open truck network','admin-tab','data-tab="trucks"','btn text')+'</article>'+
  '<article class="feature-card"><div class="feature-icon">₹</div><h3>Quote & follow up</h3><p>Build a freight spread, copy a quote or open email and WhatsApp drafts.</p>'+btn('View quotations','admin-tab','data-tab="quotes"','btn text')+'</article></div>';
@@ -118,7 +118,7 @@ export function brokerView(dash,tab='overview'){
  const s=dash.summary;
  const stat=(label,val,note)=>'<div class="stat"><small>'+label+'</small><strong>'+val+'</strong><span class="hint">'+note+'</span></div>';
  const panel=tab==='applications'?applicationsTable(dash):tab==='loads'?loadTable(dash):tab==='trucks'?truckTable(dash):tab==='quotes'?quoteTable(dash):tab==='trips'?tripsPanel(dash):tab==='requests'?driverRequestsPanel(dash):tab==='documents'?documentPanel(dash):summaryView(dash);
- return pageHeader('PRIVATE BROKER CONTROL CENTER','SETU <span>OPERATIONS.</span>','Your incoming customer demand, owner fleet availability, matches and quotations—under one private login.')+
+ return pageHeader('PRIVATE BROKER CONTROL CENTER','<span>SETU OPERATIONS.</span>','Your incoming customer demand, owner fleet availability, matches and quotations—under one private login.')+
   '<div class="container admin-dashboard"><div class="admin-heading"><div><h2>Broker command center</h2><p>Private live workspace · Rates and contacts never appear on the public truck board.</p></div>'+btn('Export records ↓','export-data','','btn small')+btn('Sign out ↗','logout','','btn small')+'</div>'+
   '<div class="stat-strip">'+stat('Pending customer loads',s.openLoads,'New or quoted')+stat('Available trucks',s.availableTrucks,'Ready to match')+
   stat('Quotations in progress',s.activeQuotes,'Draft / sent')+stat('Accepted gross spread',rupees(s.expectedSpread),'Before operating costs')+'</div>'+

@@ -26,7 +26,7 @@ export function loadCards(loads,limit=0){
 
 export function findLoads(board,query='',body='all'){
   const loads=selectLoads(board,query,body);
-  return pageHeader('FOR TRUCK OWNERS','FIND A <span>LOAD.</span>','Browse current customer freight requirements and apply with your available vehicle. Setu Supply Chain Solutions reviews applications before confirming a trip.')+
+  return pageHeader('FOR TRUCK OWNERS','<span>FIND A LOAD.</span>','Browse current customer freight requirements and apply with your available vehicle. Setu Supply Chain Solutions reviews applications before confirming a trip.')+
     '<div class="container portal"><div class="surface" style="margin-bottom:20px"><div class="filter-bar mobile-load-filters">'+
     '<label class="market-search"><span>Search loads by location, material or size</span><input type="search" id="load-search" placeholder="e.g. Mumbai, Pune, steel, 32 ft" value="'+esc(query)+'" autocomplete="off" aria-label="Search available freight loads"></label>'+
     '<label class="market-filter"><span>Vehicle body</span><select id="load-body-filter" aria-label="Filter loads by vehicle body">'+bodyOptions.map(([v,t])=>'<option value="'+esc(v)+'" '+(v===body?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'+

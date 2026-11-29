@@ -111,14 +111,14 @@ export function fileForm(dash,{tripId='',truckId='',driver=false}={}){
  '<div class="form-actions"><button class="btn primary" type="submit">Upload document ↗</button></div></form>';
 }
 export function driverEntry(){
- return pageHeader('TRUCKER TRIP ACCESS','DRIVER <span>UPDATES.</span>','Use the private link given by Setu Supply Chain Solutions to report halts, request payments and upload delivery documents.')+
+ return pageHeader('TRUCKER TRIP ACCESS','<span>DRIVER UPDATES.</span>','Use the private link given by Setu Supply Chain Solutions to report halts, request payments and upload delivery documents.')+
  '<div class="container portal"><div class="surface" style="max-width:650px;margin:auto"><div class="surface-body">'+
  '<h2>Open your trip</h2><p class="fine">Enter your private trip code or use the link sent by the broker. Please do not share this access link publicly.</p>'+
  '<form id="driver-open-form"><div class="field"><label>Private trip access code</label><input name="token" required placeholder="Paste your trip code"></div><div class="form-actions"><button class="btn primary" type="submit">Open trip ↗</button></div></form>'+
  '<div class="divider"></div><p class="fine">Need assistance? Call <a class="call-number" href="tel:+917738103505">+91 7738103505</a>.</p></div></div></div>';
 }
 export function driverView(data,token){
- if(data?.error)return pageHeader('TRUCKER TRIP ACCESS','TRIP <span>NOT FOUND.</span>','Please check the private link or contact our dispatch team.')+
+ if(data?.error)return pageHeader('TRUCKER TRIP ACCESS','<span>TRIP NOT FOUND.</span>','Please check the private link or contact our dispatch team.')+
   '<div class="container portal"><div class="message error"><strong>Invalid or expired link</strong><p>'+esc(data.error)+'</p><a class="call-number" href="tel:+917738103505">Call +91 7738103505</a></div></div>';
  if(!data?.trip)return driverEntry();
  const t=data.trip,requests=data.requests||[],docs=data.documents||[];

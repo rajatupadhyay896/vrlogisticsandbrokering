@@ -36,7 +36,7 @@ export function TruckerAccount(){
     <button type="button" className="btn" disabled={busy} onClick={()=>{setCode('');setError('');setStep('phone');}}>{w('Change number or resend code','नंबर बदलें या कोड फिर भेजें')}</button></>}
     {step==='profile'&&profile&&<><strong>{profile.phone}</strong><label>{w('Your name','आपका नाम')}<input name="name" required minLength={2} maxLength={100} autoComplete="name" defaultValue={profile.name}/></label>
     <label>{w('Base city','मुख्य शहर')}<input name="baseCity" required minLength={2} maxLength={100} defaultValue={profile.baseCity}/></label></>}
-    <button disabled={busy} className="btn primary">{step==='phone'?w('Send SMS code','SMS कोड भेजें'):step==='code'?w('Verify and sign in','कोड जाँचें और लॉग इन करें'):w('Save profile','जानकारी सहेजें')}</button>
+    <button disabled={busy} className="btn primary">{step==='phone'?w('Send SMS code','SMS कोड भेजें'):step==='code'?w('Verify and sign in','कोड की पुष्टि करके लॉग इन करें'):w('Save profile','जानकारी सहेजें')}</button>
     {step==='profile'&&<button type="button" disabled={busy} className="btn" onClick={logout}>{w('Sign out','लॉग आउट')}</button>}
     </form>}
     {error&&<p role="alert">{error}</p>}{saved&&<p role="status">{w('Profile saved.','जानकारी सहेजी गई।')}</p>}</section>;
@@ -54,10 +54,10 @@ export function BookingAgreement({token}:{token:string}){
     setBusy(true);setError('');try{await post(path,{name:form.get('name'),agree:form.has('agree')});setAccepted(true);}
     catch(e){setError(e.message);}finally{setBusy(false);}
   }
-  return <section className="service-desk container" data-react-i18n=""><header><h1>{w('Booking agreement','बुकिंग की सहमति')}</h1></header>
+  return <section className="service-desk container" data-react-i18n=""><header><h1>{w('Booking agreement','बुकिंग की शर्तें')}</h1></header>
     {quote&&<article className="surface surface-body"><h2>{quote.origin} → {quote.destination}</h2>
     <p>{quote.id} · ₹{quote.customerRate.toLocaleString('en-IN')}</p><p>{quote.material} · {quote.weightMt} MT · {quote.feet} ft</p>
-    <p>{w('Loading date','लोडिंग की तारीख')} · {quote.loadingDate}</p><p>{w('Quote valid until','भाव की अंतिम तारीख')} · {quote.validUntil}</p>
+    <p>{w('Loading date','लोडिंग की तारीख')} · {quote.loadingDate}</p><p>{w('Quote valid until','भाड़े की पेशकश इस तारीख तक मान्य है')} · {quote.validUntil}</p>
     {quote.terms&&<p><strong>{w('Freight terms','भाड़े की शर्तें')}</strong><br/>{quote.terms}</p>}
     {quote.notes&&<p>{quote.notes}</p>}</article>}
     {quote&&(accepted?<p role="status">{w('Your acceptance is recorded. Dispatch will confirm vehicle placement.','आपकी सहमति दर्ज है। डिस्पैच टीम गाड़ी की पुष्टि करेगी।')}</p>:

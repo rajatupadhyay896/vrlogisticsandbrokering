@@ -15,14 +15,14 @@ export function Services({owner,board}:{owner:boolean;board:Board|null}){
   const rows=(owner?board?.loads:board?.trucks)?.filter(row=>matches(row.origin,from)&&matches(row.destination,to));
   return <section className="service-desk container" data-react-i18n="">
     <header><h1>{owner?w('For truck owners','ट्रक मालिकों के लिए'):w('For transporters','ट्रांसपोर्टरों के लिए')}</h1>
-    <p>{owner?w('Find freight for your next leg, agree the rate with the broker and send delivery paperwork from the road.','अगले सफर के लिए लोड खोजें, ब्रोकर से भाड़ा तय करें और रास्ते से डिलीवरी की रसीद भेजें।'):w('Find capacity for a dispatch. Share your loading date and vehicle requirement so the freight desk can confirm placement and price.','माल भेजने के लिए ट्रक खोजें। लोडिंग की तारीख और गाड़ी की ज़रूरत बताएँ ताकि ब्रोकर उपलब्धता और भाड़ा तय कर सके।')}</p>
+    <p>{owner?w('Find freight for your next leg, agree the rate with the broker and send delivery paperwork from the road.','अगले चक्कर के लिए लोड खोजें, ब्रोकर से भाड़ा तय करें और रास्ते से डिलीवरी की रसीद भेजें।'):w('Find capacity for a dispatch. Share your loading date and vehicle requirement so the freight desk can confirm placement and price.','माल भेजने के लिए ट्रक खोजें। लोडिंग की तारीख और गाड़ी की ज़रूरत बताएँ ताकि ब्रोकर उपलब्धता और भाड़ा तय कर सके।')}</p>
     <div className="inline-actions">{owner&&<a className="btn" href="#account">{w('Trucker account','ट्रक मालिक का खाता')}</a>}<a className="btn primary" href={owner?'#list-truck':'#post-load'}>{owner?w('List your truck','अपना ट्रक दर्ज करें'):w('Request a truck','ट्रक माँगें')}</a>
-    <a className="btn" href={owner?'#driver':'#track'}>{owner?w('Open driver portal','ड्राइवर पोर्टल खोलें'):w('Track a shipment','खेप की स्थिति देखें')}</a></div></header>
+    <a className="btn" href={owner?'#driver':'#track'}>{owner?w('Open driver portal','ड्राइवर पोर्टल खोलें'):w('Track a shipment','माल कहाँ पहुँचा, देखें')}</a></div></header>
     <section className="surface surface-body"><h2>{owner?w('Find a load by route','रूट के हिसाब से लोड खोजें'):w('Find a truck by route','रूट के हिसाब से ट्रक खोजें')}</h2>
     <div className="route-inputs"><label>{w('From','कहाँ से')}<input value={from} onChange={e=>setFrom(e.target.value)}/></label>
-    <button className="btn" onClick={()=>{setFrom(to);setTo(from);}}>{w('Reverse route','रूट उलटें')}</button>
+    <button className="btn" onClick={()=>{setFrom(to);setTo(from);}}>{w('Reverse route','वापसी का रूट देखें')}</button>
     <label>{w('To','कहाँ तक')}<input value={to} onChange={e=>setTo(e.target.value)}/></label></div>
-    <p role="status">{rows?w('Matches','मिलान')+' · '+rows.length:w('Availability is temporarily unavailable. Contact dispatch.','अभी सूची उपलब्ध नहीं है। डिस्पैच टीम से संपर्क करें।')}</p>
+    <p role="status">{rows?w('Matches','इस रूट पर उपलब्ध')+' · '+rows.length:w('Availability is temporarily unavailable. Contact dispatch.','अभी सूची उपलब्ध नहीं है। डिस्पैच टीम से संपर्क करें।')}</p>
     {rows?.length===0&&<p>{owner?w('Try another route or list your truck so dispatch can follow up.','दूसरा रूट आज़माएँ या अपना ट्रक दर्ज करें ताकि डिस्पैच टीम संपर्क कर सके।'):w('Try another route or request a truck from dispatch.','दूसरा रूट आज़माएँ या डिस्पैच टीम से ट्रक माँगें।')}</p>}
     {rows?.map(row=><article className="lane-result" key={row.id}><div><strong>{row.origin} → {row.destination||w('Flexible destination','कोई भी गंतव्य')}</strong><p>{row.id} · {row.weightMt??row.capacityMt} MT {row.documentReviewedAt?' · '+w('Vehicle document reviewed','वाहन दस्तावेज़ जाँचा गया'):''}</p></div>
     {owner?<button className="btn small" data-action="apply-load" data-id={row.id}>{w('Apply for load','लोड के लिए आवेदन करें')}</button>:<a className="btn small" href={'#post-load/'+row.id}>{w('Request a quotation','भाड़ा पूछें')}</a>}</article>)}</section>
@@ -39,7 +39,7 @@ export function Tracking({token}:{token:string}){
     if(token)api('public/tracking/'+encodeURIComponent(token)).then(data=>{if(active)setTrip(data);}).catch(()=>{if(active)setError(true);});
     return ()=>{active=false;};},[token,retry]);
   const date=(at:string)=>new Date(at).toLocaleString(getLanguage()==='hi'?'hi-IN':'en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'});
-  return <section className="service-desk container" data-react-i18n=""><header><h1>{w('Track a shipment','खेप की स्थिति देखें')}</h1><p>{w('Use the customer link shared by your broker. Times are shown in India Standard Time.','अपने ब्रोकर का भेजा हुआ ग्राहक लिंक इस्तेमाल करें। समय भारतीय मानक समय में है।')}</p></header>
+  return <section className="service-desk container" data-react-i18n=""><header><h1>{w('Track a shipment','माल कहाँ पहुँचा, देखें')}</h1><p>{w('Use the customer link shared by your broker. Times are shown in India Standard Time.','अपने ब्रोकर का भेजा हुआ ग्राहक लिंक इस्तेमाल करें। समय भारतीय मानक समय में है।')}</p></header>
   <form className="tracking-entry" onSubmit={e=>{e.preventDefault();const code=input.trim().split('#track/').pop()||'';if(!/^[A-Za-z0-9_-]{25,60}$/.test(code)){setInvalid(true);return;}setInvalid(false);location.hash='track/'+code;}}>
   <label>{w('Customer link or code','ग्राहक लिंक या कोड')}<input required value={input} onChange={e=>setInput(e.target.value)}/></label><button className="btn primary">{w('View shipment','स्थिति देखें')}</button></form>
   {invalid&&<p role="alert">{w('Enter a valid customer tracking code.','सही ग्राहक ट्रैकिंग कोड दर्ज करें।')}</p>}

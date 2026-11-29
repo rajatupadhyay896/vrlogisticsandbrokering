@@ -109,3 +109,13 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
 .account-form input,.account-form button{font:inherit}
 .account-form .agreement-check{display:flex;align-items:flex-start;gap:.75rem}
 .account-form .agreement-check input{width:auto;min-height:0;margin-top:.3rem}
+
+.warehouse-sections,.warehouse-form{display:grid;gap:1.5rem}
+.warehouse-sections section{border-top:3px solid var(--accent,#a8fb35);padding-top:1rem}
+.warehouse-form label{display:grid;align-content:start;gap:.45rem}
+.warehouse-form :is(input,textarea){width:100%;font:inherit}
+.warehouse .inline-actions{grid-column:1/-1}
+@media(min-width:48rem){
+  .warehouse-sections{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .warehouse-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
