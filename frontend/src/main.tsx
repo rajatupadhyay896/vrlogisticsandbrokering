@@ -10,10 +10,9 @@ const routes = [
   ['warehouse','Warehouse & Labour'], ['driver','Driver updates'], ['broker','Broker desk']
 ] as const;
 
-function Navigation({compact=false}:{compact?:boolean}) {
-  const links=compact?routes.slice(1,5):routes;
-  return <nav className={compact?'mobile-quick-nav':'site-nav'} id={compact?undefined:'nav'} aria-label={compact?'Quick freight actions':'Primary navigation'}>
-    {links.map(([page,label])=><a key={page} href={'#'+page} data-page={page}>{label}</a>)}
+function Navigation() {
+  return <nav className="site-nav" id="nav" aria-label="Primary navigation">
+    {routes.map(([page,label])=><a key={page} href={'#'+page} data-page={page}>{label}</a>)}
   </nav>;
 }
 function Shell(){
@@ -22,7 +21,7 @@ function Shell(){
     <Navigation/><div className="header-actions"><div className="language-switch" role="group" aria-label="Select website language">
       <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="hi" lang="hi">हिंदी</button></div>
       <button type="button" className="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation">☰</button></div>
-  </header><main id="app" aria-live="polite"/><Navigation compact/>
+  </header><main id="app" aria-live="polite"/>
   <footer className="site-footer"><div className="footer-main">
     <div><strong>Setu Supply Chain Solutions</strong></div>
     <nav className="footer-group" aria-label="Services"><h2>Services</h2><a href="#find-trucks">Find trucks</a><a href="#find-loads">Find loads</a><a href="#warehouse">Warehouse &amp; Labour Services</a></nav>

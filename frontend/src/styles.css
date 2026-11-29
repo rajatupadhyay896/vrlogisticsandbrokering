@@ -124,24 +124,15 @@ td small,.detail-box small{font-size:12px}
 .mobile-load-filters input{max-width:none}
 .mobile-load-filters .filter-note{width:100%}
 .load-market-grid .listing-info b{white-space:normal}
-.mobile-quick-nav{display:none}
+
 @media(max-width:1160px){
  .site-nav a{font-size:16px;min-height:48px}
- .site-wrap{padding-bottom:calc(75px + env(safe-area-inset-bottom,0px))}
- .mobile-quick-nav{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  position:fixed;left:0;right:0;bottom:0;z-index:28;
-  background:#0b1721f5;backdrop-filter:blur(14px);
-  border-top:1px solid #34525a;
-  padding:5px 6px calc(6px + env(safe-area-inset-bottom,0px));
-  gap:3px;box-shadow:0 -8px 28px #0006
- }
- .mobile-quick-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  text-align:center;color:#b6c9cf;min-height:60px;min-width:0;padding:4px 2px;border-radius:8px;
-  font-size:12px;font-weight:800;line-height:1.25}
- .mobile-quick-nav a .quick-icon{font-size:22px;line-height:1.1;color:#a5bab9}
- .mobile-quick-nav a.active{color:var(--lime);background:#22382d}
- .mobile-quick-nav a.active .quick-icon{color:var(--lime)}
+ .site-wrap{padding-bottom:env(safe-area-inset-bottom,0px)}
+ 
+ 
+ 
+ 
+ 
  .hero-actions .btn{min-height:48px}
 }
 @media(max-width:640px){
@@ -164,8 +155,8 @@ td small,.detail-box small{font-size:12px}
  .page-heading h1{overflow-wrap:anywhere}
 }
 @media(max-width:350px){
- .mobile-quick-nav a{font-size:11px}
- .mobile-quick-nav a .quick-icon{font-size:19px}
+ 
+ 
  .site-header{padding:0 10px}
  .brand{min-width:0}
  .brand-text strong{font-size:18px}
@@ -173,4 +164,4 @@ td small,.detail-box small{font-size:12px}
 [lang="hi"] .load-card-lane{font-family:'Noto Sans Devanagari','DM Sans',sans-serif;font-size:19px;line-height:1.65}
 [lang="hi"] .market-search span,[lang="hi"] .market-filter span{font-size:15px}
 [lang="hi"] .load-material,[lang="hi"] .application-load-summary span{font-size:15px;line-height:1.85}
-[lang="hi"] .mobile-quick-nav a{font-size:12.5px;line-height:1.4}
+

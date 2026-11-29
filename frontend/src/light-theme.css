@@ -228,18 +228,14 @@ tr:hover td { background: #f8faf8; }
 .call-number:hover, .call-number:focus-visible { color: #165a43 !important; }
 #toast { background: #315f4e; color: #ffffff; box-shadow: 0 10px 34px rgba(36, 73, 53, .2); }
 
-/* Bottom navigation on smaller phones and tablets: message-app clarity. */
+/* Main navigation on smaller screens. */
 @media (max-width: 1160px) {
   .site-nav { background: #ffffff; border-color: #dce7df; box-shadow: 0 10px 24px rgba(38, 70, 57, .08); }
-  .mobile-quick-nav {
-    background: rgba(255, 255, 255, .97);
-    border-top: 1px solid #d6e3d9;
-    box-shadow: 0 -4px 20px rgba(41, 66, 54, .08);
-  }
-  .mobile-quick-nav a { color: #687e77; }
-  .mobile-quick-nav a .quick-icon { color: #748b80; }
-  .mobile-quick-nav a.active { color: #246a51; background: #e9f4ed; }
-  .mobile-quick-nav a.active .quick-icon { color: #246a51; }
+  
+  
+  
+  
+  
 }
 @media (max-width: 640px) {
   .modal-backdrop { background: rgba(28, 43, 37, .36); }
@@ -247,7 +243,7 @@ tr:hover td { background: #f8faf8; }
 }
 
 /* Language typography and user actions stay exactly as before. */
-[lang="hi"] .mobile-quick-nav a.active { color: #246a51; }
+
 [lang="hi"] .surface-head p, [lang="hi"] .fine { color: #617771; }
 
 /* Keep navigation, form controls and feedback reachable on touch screens. */
@@ -273,7 +269,7 @@ body:has(.modal-backdrop) { overflow: hidden; }
   .menu-btn, .language-switch button { min-width: 44px; min-height: 44px; }
   #toast {
     inset-inline: 12px;
-    bottom: calc(82px + env(safe-area-inset-bottom));
+    bottom: calc(12px + env(safe-area-inset-bottom));
     width: fit-content;
     max-width: calc(100% - 24px);
     margin-inline: auto;
@@ -281,7 +277,7 @@ body:has(.modal-backdrop) { overflow: hidden; }
   }
   html {
     scroll-padding-top: 76px;
-    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: env(safe-area-inset-bottom);
   }
 }
 
