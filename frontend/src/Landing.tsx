@@ -5,11 +5,15 @@ export function Landing(){
   return <div className="home-entry container" data-react-i18n="">
     <section className="freight-intro">
       <div className="freight-intro-copy">
-        <h1>{w('Road freight & warehouse teams','माल ढुलाई और गोदाम के लिए टीम')}</h1>
+        <h1>{w('Road Freight & Warehouse Teams','माल ढुलाई और गोदाम के लिए टीम')}</h1>
         <p>{w('Book a truck, find your next load or arrange a handling crew for your warehouse.','माल भेजने के लिए ट्रक माँगें, अपने ट्रक के लिए लोड खोजें या गोदाम के काम के लिए टीम बुलाएँ।')}</p>
-        <div className="entry-actions"><a className="btn primary" href="#post-load">{w('Request a truck','ट्रक माँगें')}</a><a className="crew-action" href="#warehouse">{w('Arrange a warehouse team','गोदाम के लिए टीम बुलाएँ')} <span aria-hidden="true">↗</span></a></div>
+        <div className="entry-actions">
+          <a className="btn primary" href="#post-load">{w('Request a Truck','ट्रक माँगें')}</a>
+          <a className="btn primary" href="#find-loads">{w('Request a Load','अपने ट्रक के लिए लोड माँगें')}</a>
+          <a className="btn primary" href="#warehouse">{w('Arrange a Warehouse Team','गोदाम के लिए टीम बुलाएँ')}</a>
+        </div>
       </div>
-      <div className="freight-photo"><img src="/freight-truck.webp" width="551" height="573" fetchPriority="high" alt=""/></div>
+      <div className="freight-photo"><img src="/warehouse-freight.webp" width="1536" height="1024" fetchPriority="high" alt=""/></div>
     </section>
     <nav className="home-desks" aria-label={w('Service directories','सेवाएँ')}>
       <div><h2>{w('For transporters','ट्रांसपोर्टरों के लिए')}</h2><a href="#transporters">{w('Find a truck by route','रूट के हिसाब से ट्रक खोजें')}</a><a href="#track">{w('Track a shipment','माल की स्थिति देखें')}</a></div>
