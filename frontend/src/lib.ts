@@ -57,6 +57,9 @@ export function toast(text){
   const node=document.querySelector('#toast');node.textContent=t(text);node.classList.add('visible');
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove('visible'),4200);
 }
+export class ApiError extends Error{
+  constructor(message:string,readonly status:number,readonly fromApi=true){super(message);}
+}
 export async function api(path:string,options:RequestInit={}){
   let result;
   try{
@@ -65,8 +68,8 @@ export async function api(path:string,options:RequestInit={}){
     throw Error(t('Cannot connect to the Setu Supply Chain Solutions server. Check deployment and internet access.'));
   }
   let payload;
-  try{payload=await result.json()}catch{throw Error(t('Server returned an unexpected response.'));}
-  if(!result.ok)throw Error(t(payload.error||'Request failed.'));
+  try{payload=await result.json()}catch{throw new ApiError(t('Server returned an unexpected response.'),result.status,false);}
+  if(!result.ok)throw new ApiError(t(payload.error||'Request failed.'),result.status);
   return payload;
 }
 export const faqSide=(title,description,items)=>'<aside class="surface"><div class="info-side"><h3>'+title+'</h3><p>'+description+'</p><div class="checklist">'+items.map(([t,d])=>'<div class="check-item"><span class="check">✓</span><div><b>'+t+'</b>'+d+'</div></div>').join('')+'</div><div class="divider"></div><div class="safety-note">Setu Supply Chain Solutions confirms rates and truck placements individually. Submitting information does not guarantee a booking or create a binding quotation.</div></div></aside>';

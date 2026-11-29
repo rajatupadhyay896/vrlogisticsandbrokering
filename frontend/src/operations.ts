@@ -118,6 +118,8 @@ export function driverEntry(){
  '<div class="divider"></div><p class="fine">Need assistance? Call <a class="call-number" href="tel:+917738103505">+91 7738103505</a>.</p></div></div></div>';
 }
 export function driverView(data,token){
+ if(!data)return pageHeader('TRUCKER TRIP ACCESS','<span>Loading trip details…</span>','');
+ if(data?.error&&!data.missing)return pageHeader('TRUCKER TRIP ACCESS','<span>Trip details temporarily unavailable</span>','Please try again later or call the freight desk.')+'<div class="container portal"><a class="btn" href="tel:+917738103505">Call +91 7738103505</a></div>';
  if(data?.error)return pageHeader('TRUCKER TRIP ACCESS','<span>TRIP NOT FOUND.</span>','Please check the private link or contact our dispatch team.')+
   '<div class="container portal"><div class="message error"><strong>Invalid or expired link</strong><p>'+esc(data.error)+'</p><a class="call-number" href="tel:+917738103505">Call +91 7738103505</a></div></div>';
  if(!data?.trip)return driverEntry();

@@ -1,5 +1,8 @@
 /* Setu Supply Chain Solutions bilingual interface. Static English source remains the canonical UI and data schema. */
 const translations = {
+  "Loading trip details…":"ट्रिप की जानकारी खुल रही है…",
+  "Trip details temporarily unavailable":"अभी ट्रिप की जानकारी नहीं मिल रही है",
+  "Please try again later or call the freight desk.":"कुछ देर बाद फिर कोशिश करें या सेतु की टीम को फ़ोन करें।",
   "No loads match your search":"आपकी खोज से मेल खाने वाला कोई लोड नहीं मिला",
   "Load board temporarily unavailable":"अभी लोड की सूची नहीं खुल रही है",
   "Truck board temporarily unavailable":"अभी ट्रकों की सूची नहीं खुल रही है",

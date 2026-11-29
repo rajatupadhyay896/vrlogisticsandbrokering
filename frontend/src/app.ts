@@ -6,7 +6,7 @@ import {TruckerAccount,BookingAgreement} from './BookingAccess';
 import {Warehouse} from './Warehouse';
 import {Landing} from './Landing';
 import {HomeGuide} from './HomeGuide';
-import {api,esc,toast,copy,message,VEHICLE_PRESETS} from './lib.js';
+import {ApiError,api,esc,toast,copy,message,VEHICLE_PRESETS} from './lib.js';
 import {localize,setLanguage,getLanguage,t} from './i18n.js';
 import {home,formTruck,formLoad,findTrucks,selectTrucks,boardCards} from './public.js';
 import {findLoads,selectLoads,loadCards,applicationForm} from './load-market.js';
@@ -69,18 +69,23 @@ async function navigate(){
  document.querySelector<HTMLButtonElement>('#menu-toggle').setAttribute('aria-expanded','false');
  if(state.page==='broker'){
   await getConfig();
+  if(state.page!=='broker')return;
   if(state.config?.configured)await refreshAdmin({silent:true});
   else {state.dash=null;render();}
  }else if(state.page==='driver'&&state.driverToken){
+  state.driver=null;render();
   await refreshDriver();
  }else render();
  window.scrollTo({top:0,behavior:'auto'});
 }
 async function refreshDriver(){
  if(!state.driverToken){state.driver=null;render();return;}
- try{state.driver=await api('public/trips/'+encodeURIComponent(state.driverToken));}
- catch(e){state.driver={error:e.message};}
- if(state.page==='driver')render();
+ const token=state.driverToken;
+ let data;
+ try{data=await api('public/trips/'+encodeURIComponent(token));}
+ catch(e){data={error:e.message,missing:e instanceof ApiError && e.status===404 && e.fromApi};}
+ if(state.page!=='driver'||state.driverToken!==token)return;
+ state.driver=data;render();
 }
 const tripData=id=>state.dash?.trips?.find(t=>t.id===id);
 async function refreshTrip(id){
@@ -542,6 +547,13 @@ window.addEventListener('hashchange',navigate);
 (async()=>{
  setLanguage(getLanguage());
  localize(document.body);
- await Promise.all([getConfig(),refreshBoard(true)]);
- await navigate();
+ const initialHash=location.hash;
+ const firstPage=initialHash.slice(1).split(/[/?]/)[0];
+ if(['warehouse','account','track','driver','agreement','broker'].includes(firstPage)){
+  void navigate();
+  await refreshBoard(true);
+ }else{
+  await refreshBoard(true);
+  if(location.hash===initialHash)await navigate();
+ }
 })();

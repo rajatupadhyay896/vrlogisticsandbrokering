@@ -1,5 +1,5 @@
 import {FormEvent,useEffect,useState} from 'react';
-import {api} from './lib';
+import {api,ApiError} from './lib';
 import {useWords} from './Services';
 
 type Profile={phone:string;name:string;baseCity:string};
@@ -8,11 +8,12 @@ const post=(path:string,body:object)=>api(path,{method:'POST',body:JSON.stringif
 export function TruckerAccount(){
   const w=useWords();
   const [profile,setProfile]=useState<Profile|null>(null),[phone,setPhone]=useState(''),[code,setCode]=useState('');
-  const [step,setStep]=useState<'loading'|'phone'|'code'|'profile'>('loading');
+  const [step,setStep]=useState<'loading'|'unavailable'|'phone'|'code'|'profile'>('loading');
   const [busy,setBusy]=useState(false),[error,setError]=useState(''),[saved,setSaved]=useState(false);
+  const [attempt,setAttempt]=useState(0);
   useEffect(()=>{let active=true;
     api('account/me').then(p=>{if(active){setProfile(p);setStep('profile');}})
-      .catch(()=>{if(active)setStep('phone');});return ()=>{active=false;};},[]);
+      .catch(e=>{if(active)setStep(e instanceof ApiError&&e.fromApi&&e.status===401?'phone':'unavailable');});return ()=>{active=false;};},[attempt]);
   async function submit(e:FormEvent<HTMLFormElement>){
     e.preventDefault();if(busy)return;
     const fields=new FormData(e.currentTarget);
@@ -29,8 +30,8 @@ export function TruckerAccount(){
     catch(e){setError(e.message);}finally{setBusy(false);}
   }
   return <section className="service-desk container" data-react-i18n=""><header><h1>{w('Trucker account','ट्रक मालिक का खाता')}</h1>
-    <p>{step==='profile'?w('Your verified mobile number and account details.','आपका सत्यापित मोबाइल नंबर और खाते की जानकारी।'):w('Register or sign in with your Indian mobile number. We’ll send you a code by SMS.','खाता बनाने या लॉग इन करने के लिए अपना भारतीय मोबाइल नंबर दें। हम SMS से कोड भेजेंगे।')}</p></header>
-    {step==='loading'?<p>{w('Loading account…','खाता खुल रहा है…')}</p>:<form className="account-form surface surface-body" onSubmit={submit}>
+    <p>{step==='unavailable'?w('Account access is temporarily unavailable. Try again or call the freight desk.','अभी खाता नहीं खुल रहा है। दोबारा कोशिश करें या सेतु की टीम को फ़ोन करें।'):step==='profile'?w('Your verified mobile number and account details.','आपका सत्यापित मोबाइल नंबर और खाते की जानकारी।'):w('Register or sign in with your Indian mobile number. We’ll send you a code by SMS.','खाता बनाने या लॉग इन करने के लिए अपना भारतीय मोबाइल नंबर दें। हम SMS से कोड भेजेंगे।')}</p></header>
+    {step==='unavailable'?<div className="inline-actions"><button className="btn primary" onClick={()=>{setStep('loading');setAttempt(n=>n+1);}}>{w('Try again','दोबारा कोशिश करें')}</button><a className="btn" href="tel:+917738103505">{w('Call Setu','सेतु को फ़ोन करें')}</a></div>:step==='loading'?<p>{w('Loading account…','खाता खुल रहा है…')}</p>:<form className="account-form surface surface-body" onSubmit={submit}>
     {step==='phone'&&<label>{w('Mobile number','मोबाइल नंबर')}<input autoComplete="tel-national" type="tel" required pattern="(\+91)?[6-9][0-9]{9}" placeholder="9876543210" value={phone} onChange={e=>setPhone(e.target.value)}/></label>}
     {step==='code'&&<><label>{w('SMS code for','SMS कोड दर्ज करें ·')} {phone}<input required autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{4,10}" value={code} onChange={e=>setCode(e.target.value)}/></label>
     <button type="button" className="btn" disabled={busy} onClick={()=>{setCode('');setError('');setStep('phone');}}>{w('Change number or resend code','नंबर बदलें या कोड फिर भेजें')}</button></>}
