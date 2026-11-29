@@ -7,7 +7,7 @@ import './setu.css';
 const routes = [
   ['home','Home'], ['find-trucks','Find trucks'], ['find-loads','Find loads'],
   ['list-truck','List your truck'], ['post-load','Post a load'],
-  ['driver','Driver updates'], ['broker','Broker desk']
+  ['warehouse','Warehouse & labour'], ['driver','Driver updates'], ['broker','Broker desk']
 ] as const;
 
 function Navigation({compact=false}:{compact?:boolean}) {
@@ -19,7 +19,7 @@ function Navigation({compact=false}:{compact?:boolean}) {
 function Shell(){
   return <div className="site-wrap"><header className="site-header">
     <a className="setu-brand" data-page="home" href="#home" aria-label="Setu Supply Chain Solutions home"><img className="setu-mark" src="/setu-logo.svg" alt="" width="98" height="50"/></a>
-    <Navigation/><div className="header-actions"><div className="language-switch" role="group" aria-label="Select website language">
+    <Navigation/><a className="warehouse-shortcut" href="#warehouse" data-page="warehouse">Warehouse &amp; labour</a><div className="header-actions"><div className="language-switch" role="group" aria-label="Select website language">
       <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="hi" lang="hi">हिंदी</button></div>
       <button type="button" className="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation">☰</button></div>
   </header><main id="app" aria-live="polite"/><Navigation compact/>

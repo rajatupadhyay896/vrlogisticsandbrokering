@@ -27,8 +27,11 @@ async function getConfig(){
 }
 let viewVersion=0;
 function render(){
- document.querySelectorAll<HTMLElement>('#nav [data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===state.page));
- document.querySelectorAll<HTMLElement>('.mobile-quick-nav [data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===state.page));
+ document.querySelectorAll<HTMLElement>('#nav [data-page],.mobile-quick-nav [data-page],.warehouse-shortcut').forEach(link=>{
+  const active=link.dataset.page===state.page;
+  link.classList.toggle('active',active);
+  if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+ });
  let markup='';
  if(state.page==='home')markup=home(state.board)+(state.board===null?'<div class="container"><p class="safety-note"><a href="tel:+917738103505">For current availability, contact the freight desk.</a></p></div>':'');
  if(state.page==='find-trucks')markup=findTrucks(state.board,state.search,state.body)+(state.board===null?'<div class="container"><p class="setup-warning">Live truck data is currently unavailable. Please try again later.</p></div>':'');

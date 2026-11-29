@@ -119,3 +119,57 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
   .warehouse-sections{grid-template-columns:repeat(3,minmax(0,1fr))}
   .warehouse-form{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.site-header .warehouse-shortcut{display:none}
+@media(min-width:1161px){
+  .site-header{padding-inline:clamp(12px,1.7vw,30px);gap:8px}
+  .site-header .site-nav{gap:0}
+  .site-header .site-nav a{font-size:clamp(1rem,1.08vw,1.1rem);padding-inline:clamp(6px,.63vw,12px)}
+}
+@media(max-width:1160px){
+  .site-header .warehouse-shortcut{display:inline-flex;margin-left:auto;align-items:center;min-height:44px;padding-inline:8px;border-bottom:2px solid var(--setu-neon);color:#173d2b;font-size:1rem;font-weight:700;line-height:1.2}
+  .warehouse-shortcut.active{background:#f2ffde}
+  .site-header .site-nav.open{max-height:calc(100dvh - 80px);overflow-y:auto}
+}
+@media(max-width:410px){
+  .site-header{gap:4px;padding-inline:8px}
+  .site-header .setu-mark{width:54px}
+  .site-header .warehouse-shortcut{font-size:.94rem;padding-inline:4px}
+  .header-actions{gap:4px}
+}
+
+.home-entry{padding-block:clamp(18px,3vw,44px) 12px}
+.freight-intro{display:grid;overflow:hidden;border-radius:16px;background:#123828;color:#fff}
+.freight-intro-copy{align-self:center;padding:clamp(24px,4vw,64px)}
+.site-wrap .freight-intro h1{font-size:clamp(2.5rem,5vw,4.9rem);line-height:1.04;letter-spacing:-.055em;text-transform:none;color:white;margin:0}
+[lang=hi] .site-wrap .freight-intro h1{line-height:1.24;letter-spacing:normal}
+.freight-intro p{font-size:clamp(1.06rem,1.5vw,1.32rem);color:#edf5ee;line-height:1.55;margin:1rem 0 1.5rem}
+.entry-actions{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.crew-action{color:#fff;font-weight:650;text-decoration:underline;text-underline-offset:.3em;padding-block:10px}
+.crew-action span{color:var(--setu-neon)}
+.freight-photo{height:clamp(145px,37vw,240px)}
+.freight-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.home-desks{display:grid;margin-top:1rem;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.home-desks>div{padding:clamp(16px,2vw,28px);border-bottom:1px solid var(--line)}
+.home-desks>div:last-child{background:#f5faed;border:0}
+.home-desks h2{font-size:1.32rem;text-transform:none;margin:0 0 .4rem}
+.home-desks a{display:inline-block;color:#245d3e;font-weight:600;text-decoration:underline;text-underline-offset:4px;margin-right:1.3rem;padding:7px 0}
+.warehouse{max-width:1200px}
+.warehouse header{background:#123828;border:0;border-radius:16px;padding:clamp(24px,4vw,56px)}
+.warehouse header :is(h1,p){color:white}
+.warehouse header h1{text-transform:none}
+.warehouse-sections section{padding:20px;background:#f6f8f3;border:1px solid #d7e2d4;border-radius:10px}
+.warehouse-sections h2,.warehouse-enquiry h2{text-transform:none;line-height:1.25;font-size:clamp(1.45rem,2.4vw,2rem)}
+.warehouse-sections p,.warehouse-sections li{line-height:1.6}
+.warehouse-sections ul{padding-left:1.25rem}
+.warehouse-enquiry{padding:clamp(18px,3vw,42px);border:1px solid var(--line);border-radius:12px}
+.warehouse-form{margin-top:1.4rem}
+.warehouse-form input{scroll-margin-top:100px}
+.warehouse-form textarea{border:1px solid #a8b1b4;border-radius:6px;padding:.6rem}
+@media(min-width:720px){
+  .freight-intro{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .freight-photo{height:auto;position:relative;min-height:315px}
+  .freight-photo img{position:absolute;inset:0}
+  .home-desks{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home-desks>div{border:0;border-right:1px solid var(--line)}
+}

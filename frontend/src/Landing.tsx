@@ -1,14 +1,20 @@
+import {useWords} from './Services';
+
 export function Landing(){
-  return <section className="dispatch"><div className="dispatch-copy">
-    <h1>Setu Supply Chain Solutions</h1>
-    <p>Request a truck for your shipment or find a load for your vehicle. Our freight desk coordinates the rate, placement and delivery paperwork.</p>
-    <div className="dispatch-actions"><a className="btn primary" href="#post-load" data-page="post-load">Request a truck</a>
-    <a className="btn" href="#find-loads" data-page="find-loads">Find loads</a></div>
-    <a className="owner-link" href="#list-truck" data-page="list-truck">List your truck</a>
-    <nav className="service-links"><a href="#warehouse">Warehouse &amp; labour services</a><a href="#account">Trucker account</a><a href="#transporters">For transporters</a><a href="#truck-owners">For truck owners</a><a href="#track">Track a shipment</a></nav>
-  </div><div className="dispatch-board">
-    <div className="dispatch-panel"><h2>Freight board</h2>
-      <div className="dispatch-lane"><a href="#transporters">Find a truck by route</a><a href="#truck-owners">Find a return load</a></div>
-    </div>
-  </div></section>;
+  const w=useWords();
+  return <div className="home-entry container" data-react-i18n="">
+    <section className="freight-intro">
+      <div className="freight-intro-copy">
+        <h1>{w('Road freight & warehouse teams','माल ढुलाई और गोदाम के लिए टीम')}</h1>
+        <p>{w('Book a truck, find your next load or arrange a handling crew for your warehouse.','माल भेजने के लिए ट्रक माँगें, अपने ट्रक के लिए लोड खोजें या गोदाम के काम के लिए टीम बुलाएँ।')}</p>
+        <div className="entry-actions"><a className="btn primary" href="#post-load">{w('Request a truck','ट्रक माँगें')}</a><a className="crew-action" href="#warehouse">{w('Arrange a warehouse team','गोदाम के लिए टीम बुलाएँ')} <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div className="freight-photo"><img src="/freight-truck.webp" width="551" height="573" fetchPriority="high" alt=""/></div>
+    </section>
+    <nav className="home-desks" aria-label={w('Service directories','सेवाएँ')}>
+      <div><h2>{w('For transporters','ट्रांसपोर्टरों के लिए')}</h2><a href="#transporters">{w('Find a truck by route','रूट के हिसाब से ट्रक खोजें')}</a><a href="#track">{w('Track a shipment','माल की स्थिति देखें')}</a></div>
+      <div><h2>{w('For truck owners','ट्रक मालिकों के लिए')}</h2><a href="#find-loads">{w('Find loads','लोड खोजें')}</a><a href="#truck-owners">{w('Find a return load','वापसी का लोड खोजें')}</a><a href="#list-truck">{w('List your truck','अपना ट्रक दर्ज करें')}</a><a href="#account">{w('Trucker account','ट्रक मालिक का खाता')}</a></div>
+      <div><h2>{w('For warehouse operators','गोदाम संचालकों के लिए')}</h2><a href="#warehouse">{w('Explore staffing & handling','कर्मचारी और लोडिंग सेवाएँ देखें')}</a></div>
+    </nav>
+  </div>;
 }

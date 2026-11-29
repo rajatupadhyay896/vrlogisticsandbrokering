@@ -1,5 +1,6 @@
 /* Setu Supply Chain Solutions bilingual interface. Static English source remains the canonical UI and data schema. */
 const translations = {
+  "Warehouse & labour":"गोदाम और श्रमिक",
   "Apply using your truck details. Customer contacts remain private and booking is confirmed by the brokerage team.":"अपनी गाड़ी की जानकारी देकर आवेदन करें। ग्राहक का संपर्क नंबर गोपनीय रहता है। बुकिंग की पुष्टि सेतु की टीम करेगी।",
   "BROKERAGE ADMINISTRATION":"ब्रोकर के लिए",
   "The brokerage backend needs its server-side environment variables before live records can be accepted. Set":"रिकॉर्ड दर्ज करने से पहले होस्टिंग की सेटिंग में यह पासवर्ड तय करें:",
