@@ -1,5 +1,14 @@
 /* Setu Supply Chain Solutions bilingual interface. Static English source remains the canonical UI and data schema. */
 const translations = {
+  "No loads match your search":"आपकी खोज से मेल खाने वाला कोई लोड नहीं मिला",
+  "Load board temporarily unavailable":"अभी लोड की सूची नहीं खुल रही है",
+  "Truck board temporarily unavailable":"अभी ट्रकों की सूची नहीं खुल रही है",
+  "Share your route and availability so the freight desk can contact you about a suitable load.":"अपना रूट और ट्रक खाली होने की तारीख बताएँ। सही लोड मिलने पर सेतु की टीम आपसे संपर्क कर सकेगी।",
+  "Send your shipment details to the freight desk for a quotation.":"भाड़ा पूछने के लिए अपने माल की जानकारी सेतु की टीम को भेजें।",
+  "Request a load for my truck":"अपने ट्रक के लिए लोड माँगें",
+  "Prepare email enquiry":"ईमेल तैयार करें",
+  "Send the draft from your email app to contact the freight desk.":"ईमेल ऐप में ड्राफ़्ट खोलकर सेतु को भेजें।",
+  "Online submission is temporarily unavailable. You can still send an email enquiry.":"अभी वेबसाइट पर अनुरोध दर्ज नहीं हो पा रहा है। आप अपनी जानकारी ईमेल से भेज सकते हैं।",
   "Search trucks by route or capacity":"रूट या क्षमता के हिसाब से ट्रक खोजें",
   "Contact":"संपर्क",
   "Services":"सेवाएँ",

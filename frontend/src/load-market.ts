@@ -11,9 +11,17 @@ export function selectLoads(board,query='',body='all'){
   ).sort((a,b)=>String(a.loadingDate).localeCompare(String(b.loadingDate)));
 }
 
-export function loadCards(loads,limit=0){
+export function followUpLink(details:Record<string,string>={}){
+  const params=new URLSearchParams(details);
+  return '#list-truck?'+params.toString();
+}
+export function loadCards(loads,limit=0,query='',body='all'){
+  const followUp=esc(followUpLink({search:query,body}));
+  if(!loads?.length){
+    const title=!loads?'Load board temporarily unavailable':query||body!=='all'?'No loads match your search':'No loads listed at the moment';
+    return '<div class="surface"><div class="empty"><strong>'+title+'</strong><p>Share your route and availability so the freight desk can contact you about a suitable load.</p><a href="'+followUp+'" class="btn primary">Request a load for my truck</a></div></div>';
+  }
   const items=limit?loads.slice(0,limit):loads;
-  if(!items.length)return '<div class="surface"><div class="empty"><span class="empty-icon">▤</span><strong>No loads listed at the moment</strong><p>New transport requirements will appear here. You can still list your vehicle so Setu Supply Chain Solutions can reach you.</p><a href="#list-truck" class="btn primary" data-page="list-truck">List your vehicle ↗</a></div></div>';
   return '<div class="listing-grid load-market-grid">'+items.map(l=>`<article class="listing load-card">
     <div class="listing-top"><span class="listing-id">${esc(l.id)}</span><span class="status-pill">Open for applications</span></div>
     <div class="load-card-lane"><span>${esc(l.origin)}</span><span class="lane-arrow" aria-hidden="true">→</span><span>${esc(l.destination)}</span></div>
@@ -30,8 +38,8 @@ export function findLoads(board,query='',body='all'){
     '<div class="container portal"><div class="surface" style="margin-bottom:20px"><div class="filter-bar mobile-load-filters">'+
     '<label class="market-search"><span>Search loads by location, material or size</span><input type="search" id="load-search" placeholder="e.g. Mumbai, Pune, steel, 32 ft" value="'+esc(query)+'" autocomplete="off" aria-label="Search available freight loads"></label>'+
     '<label class="market-filter"><span>Vehicle body</span><select id="load-body-filter" aria-label="Filter loads by vehicle body">'+bodyOptions.map(([v,t])=>'<option value="'+esc(v)+'" '+(v===body?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'+
-    '<div class="filter-note" id="load-count" aria-live="polite">'+loads.length+' available load(s)</div></div></div>'+
-    '<div id="load-results">'+loadCards(loads)+'</div>'+
+    '<div class="filter-note" id="load-count" aria-live="polite">'+(board?loads.length+' available load(s)':'')+'</div></div></div>'+
+    '<div id="load-results">'+loadCards(board?loads:null,0,query,body)+'</div>'+
     '<p class="fine" style="margin-top:23px">Loads are customer-submitted. Availability, routing, freight rate and vehicle suitability must be confirmed by Setu Supply Chain Solutions before dispatch.</p></div>';
 }
 

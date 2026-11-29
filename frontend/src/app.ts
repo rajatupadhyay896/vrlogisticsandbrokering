@@ -33,11 +33,11 @@ function render(){
   if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
  });
  let markup='';
- if(state.page==='home')markup=home(state.board)+(state.board===null?'<div class="container"><p class="safety-note"><a href="tel:+917738103505">For current availability, contact the freight desk.</a></p></div>':'');
- if(state.page==='find-trucks')markup=findTrucks(state.board,state.search,state.body)+(state.board===null?'<div class="container"><p class="setup-warning">Live truck data is currently unavailable. Please try again later.</p></div>':'');
- if(state.page==='find-loads')markup=findLoads(state.board,state.loadSearch,state.loadBody)+(state.board===null?'<div class="container"><p class="setup-warning">Live freight requests are unavailable until the server is configured.</p></div>':'');
- if(state.page==='list-truck')markup=formTruck();
- if(state.page==='post-load')markup=formLoad(state.board?.trucks.find(truck=>location.hash==='#post-load/'+truck.id));
+ if(state.page==='home')markup=home(state.board);
+ if(state.page==='find-trucks')markup=findTrucks(state.board,state.search,state.body);
+ if(state.page==='find-loads')markup=findLoads(state.board,state.loadSearch,state.loadBody);
+ if(state.page==='list-truck')markup=formTruck(new URLSearchParams(location.hash.split('?')[1]),state.board===null);
+ if(state.page==='post-load')markup=formLoad(state.board?.trucks.find(truck=>location.hash==='#post-load/'+truck.id),state.board===null);
  if(state.page==='broker')markup=state.dash?brokerView(state.dash,state.adminTab):loginView(state.config||{});
  if(state.page==='driver')markup=state.driverToken?driverView(state.driver,state.driverToken):driverEntry();
  flushSync(()=>pageRoot.render(createElement('div',{key:++viewVersion},state.page==='warehouse'?createElement(Warehouse):state.page==='account'?createElement(TruckerAccount):state.page==='agreement'?createElement(BookingAgreement,{token:location.hash.slice(11)}):state.page==='home'?createElement(Landing):state.page==='track'?createElement(Tracking,{token:location.hash.startsWith('#track/')?location.hash.slice(7):''}):['truck-owners','transporters'].includes(state.page)?createElement(Services,{owner:state.page==='truck-owners',board:state.board}):null,createElement('div',{dangerouslySetInnerHTML:{__html:markup}}),state.page==='home'?createElement(HomeGuide):null)));
@@ -62,7 +62,7 @@ async function refreshAdmin(options:{silent?:boolean}={}){
 }
 async function navigate(){
  if(state.modal)closeModal();
- const raw=decodeURIComponent((location.hash||'#home').replace(/^#\/?/,''));
+ const raw=(location.hash||'#home').replace(/^#\/?/,'').split('?')[0];
  state.page=raw.startsWith('agreement/')?'agreement':raw.startsWith('post-load/')?'post-load':raw.startsWith('track/')?'track':raw.startsWith('driver/')?'driver':pages.has(raw)?raw:'home';
  state.driverToken=state.page==='driver'&&raw.startsWith('driver/')?raw.slice(7):'';
  document.querySelector('#nav').classList.remove('open');
@@ -435,6 +435,19 @@ document.addEventListener('submit',async e=>{
  if(!['truck-form','load-form','login-form','quote-form','driver-checkin','driver-open-form','driver-request-form','driver-file-form','broker-file-form','trip-payment-form','load-application-form'].includes(form.id))return;
  e.preventDefault();
  if(!form.reportValidity())return;
+ if((form.id==='truck-form'||form.id==='load-form') && (e as SubmitEvent).submitter?.getAttribute('value')==='email'){
+  const subject=form.id==='truck-form'?'Truck availability enquiry':'Freight quotation enquiry';
+  const lines=[];
+  for(const input of Array.from(form.elements)){
+   if(!(input instanceof HTMLInputElement||input instanceof HTMLSelectElement||input instanceof HTMLTextAreaElement))continue;
+   if(!input.value||['website','consent'].includes(input.name))continue;
+   const label=input.labels?.[0]?.textContent?.replace('*','').trim()||input.name;
+   const value=input instanceof HTMLSelectElement?input.selectedOptions[0]?.text:input.value;
+   lines.push(label+': '+value);
+  }
+  location.href='mailto:setusupplychain@outlook.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+  return;
+ }
  if(form.id==='driver-checkin'){
   const button=form.querySelector('button');button.disabled=true;
   try{await api('public/trips/'+encodeURIComponent(state.driverToken)+'/check-in',{method:'POST',body:JSON.stringify({location:new FormData(form).get('location')})});await refreshDriver();}
@@ -459,10 +472,10 @@ document.addEventListener('submit',async e=>{
 function updateTruckResults(){
  const list=selectTrucks(state.board,state.search,state.body);
  const cards=document.querySelector('#truck-cards');
- cards.innerHTML=boardCards(list);
+ cards.innerHTML=boardCards(state.board?list:null);
  localize(cards);
  const count=document.querySelector('#truck-count');
- count.textContent=list.length+' truck(s) shown · Contact broker for confirmation';
+ count.textContent=state.board?list.length+' truck(s) shown · Contact broker for confirmation':'';
  localize(count);
 }
 document.addEventListener('input',e=>{
@@ -471,9 +484,9 @@ document.addEventListener('input',e=>{
   state.loadSearch=e.target.value;
   const results=selectLoads(state.board,state.loadSearch,state.loadBody);
   const node=document.querySelector('#load-results');
-  if(node){node.innerHTML=loadCards(results);localize(node);}
+  if(node){node.innerHTML=loadCards(state.board?results:null,0,state.loadSearch,state.loadBody);localize(node);}
   const count=document.querySelector('#load-count');
-  if(count){count.textContent=results.length+' available load(s)';localize(count);}
+  if(count){count.textContent=state.board?results.length+' available load(s)':'';localize(count);}
  }
  if(e.target.id==='truck-search'){
   state.search=e.target.value;
@@ -501,9 +514,9 @@ document.addEventListener('change',e=>{
   state.loadBody=e.target.value;
   const results=selectLoads(state.board,state.loadSearch,state.loadBody);
   const node=document.querySelector('#load-results');
-  if(node){node.innerHTML=loadCards(results);localize(node);}
+  if(node){node.innerHTML=loadCards(state.board?results:null,0,state.loadSearch,state.loadBody);localize(node);}
   const count=document.querySelector('#load-count');
-  if(count){count.textContent=results.length+' available load(s)';localize(count);}
+  if(count){count.textContent=state.board?results.length+' available load(s)':'';localize(count);}
  }
  if(e.target.id==='truck-body-filter'){
   state.body=e.target.value;updateTruckResults();
