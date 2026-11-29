@@ -127,21 +127,17 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
   .warehouse-form label{grid-row:span 2;grid-template-rows:subgrid}
 }
 
-.site-header .warehouse-shortcut{display:none}
 @media(min-width:1161px){
   .site-header{padding-inline:clamp(12px,1.7vw,30px);gap:8px}
   .site-header .site-nav{gap:0}
   .site-header .site-nav a{font-size:clamp(1rem,1.08vw,1.1rem);padding-inline:clamp(6px,.63vw,12px)}
 }
 @media(max-width:1160px){
-  .site-header .warehouse-shortcut{display:inline-flex;margin-left:auto;align-items:center;min-height:44px;padding-inline:8px;border-bottom:2px solid var(--setu-orange);color:#173d2b;font-size:1rem;font-weight:700;line-height:1.2}
-  .warehouse-shortcut.active{background:#fff2e6}
   .site-header .site-nav.open{max-height:calc(100dvh - 80px);overflow-y:auto}
 }
 @media(max-width:410px){
   .site-header{gap:4px;padding-inline:8px}
   .site-header .setu-mark{width:54px}
-  .site-header .warehouse-shortcut{font-size:.94rem;padding-inline:4px}
   .header-actions{gap:4px}
 }
 

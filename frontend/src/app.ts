@@ -27,7 +27,7 @@ async function getConfig(){
 }
 let viewVersion=0;
 function render(){
- document.querySelectorAll<HTMLElement>('#nav [data-page],.mobile-quick-nav [data-page],.warehouse-shortcut').forEach(link=>{
+ document.querySelectorAll<HTMLElement>('#nav [data-page],.mobile-quick-nav [data-page]').forEach(link=>{
   const active=link.dataset.page===state.page;
   link.classList.toggle('active',active);
   if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
