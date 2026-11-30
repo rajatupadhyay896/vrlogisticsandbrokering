@@ -11,9 +11,7 @@ export function home(board=null){
     </div>`;
 }
 function enquiryActions(label:string,offline:boolean){
- const online=offline?'':'<button class="btn primary" type="submit">'+label+' ↗</button>';
- const notice=offline?'<p class="fine">Online submission is temporarily unavailable. You can still send an email enquiry.</p>':'';
- return '<div class="form-actions">'+notice+online+'<button class="btn '+(offline?'primary':'')+'" type="submit" value="email">Prepare email enquiry</button><small>Send the draft from your email app to contact the freight desk.</small></div>';
+ return '<div class="form-actions"><button class="btn primary" type="submit" '+(offline?'data-direct-enquiry':'')+'>'+(offline?'Send enquiry':label)+'</button><p role="alert" data-submit-error hidden></p></div>';
 }
 export function formTruck(draft=new URLSearchParams(),offline=false){
   const content=`<form id="truck-form" autocomplete="on"><div class="form-grid">

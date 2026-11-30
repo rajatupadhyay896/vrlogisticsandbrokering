@@ -1,3 +1,4 @@
+import {sendEnquiry} from './enquiries';
 import {createElement} from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
@@ -207,6 +208,12 @@ function setFormBusy(form,isBusy){
 async function submitPublic(type,form){
  if(state.busy)return;state.busy=true;setFormBusy(form,true);
  try{
+  if(form.querySelector('[data-direct-enquiry]')){
+   const reference=await sendEnquiry(form,type==='truck'?'Truck availability':'Freight quotation');
+   form.innerHTML=message('Enquiry received','<span>Your reference</span>: <strong>'+esc(reference)+'</strong>');
+   localize(form);
+   return;
+  }
   const body=formValues(form);
   const result=await api(type==='truck'?'public/trucks':'public/loads',{method:'POST',body:JSON.stringify(body)});
   const target=document.querySelector(type==='truck'?'#truck-form-area':'#load-form-area');
@@ -217,7 +224,15 @@ async function submitPublic(type,form){
   localize(target);
   toast('Reference '+result.reference+' saved.');
   await refreshBoard(true);
- }catch(e){toast(e.message);setFormBusy(form,false);}
+ }catch(e){
+  const error=form.querySelector('[data-submit-error]');
+  if(error && form.querySelector('[data-direct-enquiry]')){
+   error.hidden=false;
+   error.innerHTML='<span>We could not confirm receipt. Try again or call Setu.</span> <a href="tel:+917738103505">+91 7738103505</a>';
+   localize(error);
+  }else toast(e.message);
+  setFormBusy(form,false);
+ }
  finally{state.busy=false;}
 }
 async function submitLoadApplication(form){
@@ -440,19 +455,6 @@ document.addEventListener('submit',async e=>{
  if(!['truck-form','load-form','login-form','quote-form','driver-checkin','driver-open-form','driver-request-form','driver-file-form','broker-file-form','trip-payment-form','load-application-form'].includes(form.id))return;
  e.preventDefault();
  if(!form.reportValidity())return;
- if((form.id==='truck-form'||form.id==='load-form') && (e as SubmitEvent).submitter?.getAttribute('value')==='email'){
-  const subject=form.id==='truck-form'?'Truck availability enquiry':'Freight quotation enquiry';
-  const lines=[];
-  for(const input of Array.from(form.elements)){
-   if(!(input instanceof HTMLInputElement||input instanceof HTMLSelectElement||input instanceof HTMLTextAreaElement))continue;
-   if(!input.value||['website','consent'].includes(input.name))continue;
-   const label=input.labels?.[0]?.textContent?.replace('*','').trim()||input.name;
-   const value=input instanceof HTMLSelectElement?input.selectedOptions[0]?.text:input.value;
-   lines.push(label+': '+value);
-  }
-  location.href='mailto:setusupplychain@outlook.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
-  return;
- }
  if(form.id==='driver-checkin'){
   const button=form.querySelector('button');button.disabled=true;
   try{await api('public/trips/'+encodeURIComponent(state.driverToken)+'/check-in',{method:'POST',body:JSON.stringify({location:new FormData(form).get('location')})});await refreshDriver();}
