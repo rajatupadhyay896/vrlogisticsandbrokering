@@ -48,6 +48,7 @@ const translations = {
   "Find a truck by route":"रूट के हिसाब से ट्रक खोजें",
   "Freight board":"माल ढुलाई बोर्ड",
   'Track a shipment':'माल कहाँ पहुँचा, देखें',
+  'Revoke customer link':'ग्राहक का लिंक बंद करें','Disable this customer tracking link?':'क्या ग्राहक का यह ट्रैकिंग लिंक बंद करें?',
   'Customer tracking':'ग्राहक ट्रैकिंग','Share customer link':'ग्राहक लिंक साझा करें','Create customer link':'ग्राहक लिंक बनाएँ',
   'Current town or landmark':'अभी किस शहर या जगह पर हैं?','Your broker and customer can see this update.':'आपका ब्रोकर और ग्राहक यह जानकारी देख सकते हैं।',
   'Send location update':'लोकेशन भेजें','Vehicle document review':'वाहन दस्तावेज़ की जाँच','Mark reviewed':'जाँच दर्ज करें','Withdraw review':'जाँच वापस लें',

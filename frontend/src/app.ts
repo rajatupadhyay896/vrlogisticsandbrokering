@@ -350,6 +350,10 @@ document.addEventListener('click',async e=>{
   }catch(e){toast(e.message);}
   return;
  }
+ if(action==='revoke-tracking'){
+  if(!confirm(t('Disable this customer tracking link?')))return;
+  try{await api('admin/trips/'+id+'/tracking-link',{method:'DELETE'});await refreshTrip(id);}catch(e){toast(e.message);}return;
+ }
  if(action==='tracking-link'){
   try{await api('admin/trips/'+id+'/tracking-link',{method:'POST',body:'{}'});await refreshTrip(id);}catch(e){toast(e.message);}return;
  }

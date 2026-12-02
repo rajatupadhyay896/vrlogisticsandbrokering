@@ -85,8 +85,8 @@ export function tripDetail(dash,trip){
  (req.length?req.map(r=>'<p class="fine"><strong>'+esc(r.type==='halt'?'Halt':'Payment')+'</strong> · '+esc(r.id)+' · '+esc(r.status)+' · '+esc(r.type==='payment'?rupees(r.amount):r.location)+' '+esc(r.reason||r.notes||'')+'</p>').join(''):'<p class="fine">No driver reports yet.</p>');
  const customerLink=location.origin+location.pathname+'#track/'+trip.trackingToken;
  const customer='<div class="divider"></div><h3>Customer tracking</h3>'+
- (trip.trackingToken?'<p style="overflow-wrap:anywhere"><a href="'+esc(customerLink)+'">'+esc(customerLink)+'</a></p>'+
- (customerPhone?'<a class="btn small" target="_blank" rel="noopener noreferrer" href="'+esc(whatsapp(customerPhone,'Setu Supply Chain Solutions · '+trip.id+' '+customerLink))+'">Share customer link</a>':''):
+ (trip.trackingToken && trip.trackingExpiresAt>Date.now()?'<p style="overflow-wrap:anywhere"><a href="'+esc(customerLink)+'">'+esc(customerLink)+'</a></p>'+
+ (customerPhone?'<a class="btn small" target="_blank" rel="noopener noreferrer" href="'+esc(whatsapp(customerPhone,'Setu Supply Chain Solutions · '+trip.id+' '+customerLink))+'">Share customer link</a>':'')+btn('Revoke customer link','revoke-tracking','data-id="'+esc(trip.id)+'"','btn small'):
  btn('Create customer link','tracking-link','data-id="'+esc(trip.id)+'"','btn small'))+
  (trip.checkIn?'<p>'+esc(trip.checkIn.location)+' · '+esc(trip.checkIn.at)+'</p>':'');
  return head+customer+driver+actions+evidence;

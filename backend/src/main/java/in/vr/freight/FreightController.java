@@ -153,17 +153,39 @@ public class FreightController extends Records {
         .build();
   }
 
+  @Transactional
   @PostMapping("/admin/login")
   ResponseEntity<?> login(HttpServletRequest req) throws IOException {
     origin(req);
     ready();
     ObjectNode b = body(req, 16000);
-    check(
-        MessageDigest.isEqual(
-            digest(password).getBytes(StandardCharsets.US_ASCII),
-            digest(s(b, "password")).getBytes(StandardCharsets.US_ASCII)),
-        "Incorrect password.",
-        401);
+    // Lock the account row so concurrent attempts on different servers share one limit.
+    var guard = jdbc.queryForMap("""
+        select case when window_start > clock_timestamp() - interval '10 minutes'
+                    then failures else 0 end as recent,
+               greatest(0, ceil(extract(epoch from blocked_until - clock_timestamp())))::int as wait
+        from broker_login_guard where id=1 for update
+        """);
+    int wait = ((Number) guard.get("wait")).intValue();
+    if (wait > 0) return cooldown(wait);
+    if (!MessageDigest.isEqual(
+        digest(password).getBytes(StandardCharsets.US_ASCII),
+        digest(s(b, "password")).getBytes(StandardCharsets.US_ASCII))) {
+      int failures = ((Number) guard.get("recent")).intValue() + 1;
+      jdbc.update("""
+          update broker_login_guard set failures=?,
+            window_start=case when ?=1 then clock_timestamp() else window_start end,
+            blocked_until=case when ?>=5 then clock_timestamp()+interval '10 minutes' end
+          where id=1
+          """, failures, failures, failures);
+      // Return the rejection normally so the failed-attempt count is committed.
+      if (failures >= 5) {
+        org.slf4j.LoggerFactory.getLogger(FreightController.class).warn("Broker login cooldown started");
+        return cooldown(600);
+      }
+      return result(401).body(obj("error", "Incorrect password."));
+    }
+    jdbc.update("update broker_login_guard set failures=0, blocked_until=null where id=1");
     String token = Trips.token();
     jdbc.update("delete from broker_session where expires_at<=now()");
     jdbc.update(
@@ -172,6 +194,11 @@ public class FreightController extends Records {
     return result(200)
         .header("Set-Cookie", cookie(req, token, 604800).toString())
         .body(obj("authenticated", true));
+  }
+
+  private ResponseEntity<?> cooldown(int seconds) {
+    return result(429).header(HttpHeaders.RETRY_AFTER, Integer.toString(seconds))
+        .body(obj("error", "Too many login attempts. Try again in a few minutes."));
   }
 
   @PostMapping("/admin/logout")
@@ -376,7 +403,7 @@ public class FreightController extends Records {
     ready();
     ObjectNode db = records(false);
     ObjectNode trip = find(db, "trips", "trackingToken", token);
-    check(trip != null && token.length() >= 25, "Tracking link not found.", 404);
+    check(trip != null && token.length() >= 25 && trackingActive(trip), "Tracking link not found.", 404);
     ObjectNode load = need(db, "loads", s(trip, "loadId"));
     ObjectNode out = pick(trip, "id status");
     out.setAll(pick(load, "origin destination loadingDate"));
@@ -385,6 +412,24 @@ public class FreightController extends Records {
         JSON.valueToTree(rows(trip, "history").stream().map(h -> pick(h, "status at")).toList()));
     if (trip.has("checkIn")) out.set("checkIn", pick(trip.get("checkIn"), "location at"));
     return result(200).body(out);
+  }
+
+  private boolean trackingActive(ObjectNode trip) {
+    return trip.path("trackingExpiresAt").asLong() > System.currentTimeMillis();
+  }
+
+  @Transactional
+  @DeleteMapping("/admin/trips/{id}/tracking-link")
+  ResponseEntity<?> revokeTracking(@PathVariable String id, HttpServletRequest req) {
+    origin(req);
+    ready();
+    admin(req);
+    return result(200).body(change(db -> {
+      var trip = need(db, "trips", id);
+      trip.remove(List.of("trackingToken", "trackingExpiresAt"));
+      event(db, "tracking", id, "Customer tracking link revoked");
+      return obj("revoked", true);
+    }));
   }
 
   @Transactional
@@ -398,7 +443,10 @@ public class FreightController extends Records {
             change(
                 db -> {
                   ObjectNode trip = need(db, "trips", id);
-                  if (s(trip, "trackingToken").isBlank()) trip.put("trackingToken", Trips.token());
+                  if (s(trip, "trackingToken").isBlank() || !trackingActive(trip)) {
+                    trip.put("trackingToken", Trips.token());
+                    trip.put("trackingExpiresAt", System.currentTimeMillis() + Duration.ofDays(30).toMillis());
+                  }
                   return pick(trip, "trackingToken");
                 }));
   }
