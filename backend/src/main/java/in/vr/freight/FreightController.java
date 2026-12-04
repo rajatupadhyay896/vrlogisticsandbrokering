@@ -422,6 +422,24 @@ public class FreightController extends Records {
     return result(200).body(out);
   }
 
+  @Transactional
+  @PostMapping("/admin/trips/{id}/replace-driver-link")
+  ResponseEntity<?> replaceDriverLink(@PathVariable String id, HttpServletRequest req)
+      throws IOException {
+    origin(req);
+    ready();
+    admin(req);
+    String previous = s(body(req, 1000), "previousToken");
+    return result(200).body(change(db -> {
+      ObjectNode trip = need(db, "trips", id);
+      check(!previous.isBlank() && previous.equals(s(trip, "token")),
+          "The driver link has changed. Reopen the trip to see its current link.", 409);
+      trip.put("token", Trips.token());
+      event(db, "driver-access", id, "Broker replaced the private driver link");
+      return obj("replaced", true);
+    }));
+  }
+
   private boolean trackingActive(ObjectNode trip) {
     return trip.path("trackingExpiresAt").asLong() > System.currentTimeMillis();
   }

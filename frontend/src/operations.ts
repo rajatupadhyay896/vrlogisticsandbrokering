@@ -71,6 +71,7 @@ export function tripDetail(dash,trip){
  '<p class="fine">Send this link to the truck owner. It lets them upload POD and vehicle documents, report a halt or request a payment. It does not show your purchase and sale rates.</p>'+
  '<div class="inline-actions">'+
  btn('Copy driver link','copy-driver-link','data-id="'+esc(trip.id)+'"','btn primary small')+
+ btn('Replace driver link','replace-driver-link','data-id="'+esc(trip.id)+'"','btn small')+
  (phone?'<a class="btn small" href="'+esc(whatsapp(phone,'Setu Supply Chain Solutions trip '+trip.id+' — submit updates, halts, payment requests and POD here: '+driverLink))+'" target="_blank" rel="noopener noreferrer">WhatsApp driver link ↗</a>':'')+
  '</div><div class="info-strip" style="margin-top:12px;overflow-wrap:anywhere">'+esc(driverLink)+'</div>';
  const actions='<div class="divider"></div><h3 class="surface-subhead">Trip management</h3><div class="inline-actions">'+

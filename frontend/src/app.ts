@@ -350,6 +350,16 @@ document.addEventListener('click',async e=>{
   }catch(e){toast(e.message);}
   return;
  }
+ if(action==='replace-driver-link'){
+  const trip=tripData(id);
+  if(!trip || !confirm(t('Disable the current driver link and create a replacement?')))return;
+  try{
+   await api('admin/trips/'+id+'/replace-driver-link',{method:'POST',body:JSON.stringify({previousToken:trip.token})});
+   await refreshTrip(id);
+   toast('Driver link replaced. Share the new link with the assigned driver.');
+  }catch(e){toast(e.message);}
+  return;
+ }
  if(action==='revoke-tracking'){
   if(!confirm(t('Disable this customer tracking link?')))return;
   try{await api('admin/trips/'+id+'/tracking-link',{method:'DELETE'});await refreshTrip(id);}catch(e){toast(e.message);}return;

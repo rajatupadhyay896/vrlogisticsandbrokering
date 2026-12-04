@@ -114,6 +114,9 @@ test('Spring Boot with PostgreSQL handles a booking from enquiry through POD and
   assert.equal((await call('GET','public/tracking/'+trackingToken)).checkIn.location,'New Panvel');
   assert.equal((await call('GET','public/agreements/'+secondQuote.agreementToken)).quote.customerRate,35000);
   assert.equal((await call('GET',agreement)).quote.customerRate,45000);
+  const replaceDriver='admin/trips/'+secondTrip.id+'/replace-driver-link';
+  const previousLink={previousToken:secondTrip.token};
+  await call('POST',replaceDriver,previousLink,401);
   await call('DELETE',broker+'/tracking-link',undefined,401);
   await call('POST','admin/login',{password:env.BROKER_ADMIN_PASSWORD});
   await call('DELETE',broker+'/tracking-link');
@@ -121,5 +124,18 @@ test('Spring Boot with PostgreSQL handles a booking from enquiry through POD and
   const replacement=await call('POST',broker+'/tracking-link',{});
   assert.notEqual(replacement.trackingToken,trackingToken);
   assert.equal((await call('GET','public/tracking/'+replacement.trackingToken)).id,trip.id);
+  assert.equal((await call('GET','public/tracking/'+secondTracking)).id,secondTrip.id);
+  await call('POST',replaceDriver,previousLink);
+  await call('POST',replaceDriver,previousLink,409);
+  const updatedTrip=(await call('GET','admin/dashboard')).trips.find(t=>t.id===secondTrip.id);
+  const updatedDriver='public/trips/'+updatedTrip.token;
+  await call('POST','admin/logout',{});
+  await call('GET',secondDriver,undefined,404);
+  await call('GET',secondDriver+'/documents/'+secondDoc,undefined,404);
+  await call('POST',secondDriver+'/documents',file,404);
+  await call('POST',secondDriver+'/check-in',{location:'Test depot'},404);
+  await call('POST',secondDriver+'/requests',{type:'payment',amount:100},404);
+  assert.equal(await call('GET',updatedDriver+'/documents/'+secondDoc),'%PDF-sample');
+  assert.equal((await call('GET',driver)).trip.id,trip.id);
   assert.equal((await call('GET','public/tracking/'+secondTracking)).id,secondTrip.id);
 });
