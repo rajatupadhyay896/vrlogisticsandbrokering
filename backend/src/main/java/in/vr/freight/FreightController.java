@@ -214,30 +214,38 @@ public class FreightController extends Records {
         .body(obj("success", true));
   }
 
-  @GetMapping({
-    "/public/board",
-    "/admin/dashboard",
-    "/admin/export",
-    "/admin/matches/{id}",
-    "/public/trips/{token}"
-  })
-  ResponseEntity<?> read(
-      HttpServletRequest req,
-      @PathVariable(required = false) String id,
-      @PathVariable(required = false) String token) {
+  @GetMapping("/public/board")
+  ResponseEntity<?> board() {
     ready();
-    String path = req.getRequestURI();
-    if (path.contains("/admin/")) admin(req);
+    return result(200).body(Market.board(records(false)));
+  }
+
+  @GetMapping("/public/trips/{token}")
+  ResponseEntity<?> driverTrip(@PathVariable String token) {
+    ready();
     ObjectNode db = records(false);
-    ObjectNode out =
-        token != null
-            ? Trips.view(db, Trips.driver(db, token))
-            : id != null
-                ? Market.matches(db, id)
-                : path.endsWith("/board")
-                    ? Market.board(db)
-                    : path.endsWith("/export") ? db : Market.dashboard(db);
-    return result(200).body(out);
+    return result(200).body(Trips.view(db, Trips.driver(db, token)));
+  }
+
+  @GetMapping("/admin/dashboard")
+  ResponseEntity<?> dashboard(HttpServletRequest req) {
+    ready();
+    admin(req);
+    return result(200).body(Market.dashboard(records(false)));
+  }
+
+  @GetMapping("/admin/export")
+  ResponseEntity<?> exportRecords(HttpServletRequest req) {
+    ready();
+    admin(req);
+    return result(200).body(records(false));
+  }
+
+  @GetMapping("/admin/matches/{id}")
+  ResponseEntity<?> matches(@PathVariable String id, HttpServletRequest req) {
+    ready();
+    admin(req);
+    return result(200).body(Market.matches(records(false), id));
   }
 
   @Transactional

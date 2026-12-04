@@ -22,7 +22,15 @@ test('Spring Boot with PostgreSQL handles a booking from enquiry through POD and
   const owner={...common,capacityMt:9,availableFrom:date};
   const truck=(await call('POST','public/trucks',owner,201)).reference;
   const apl=(await call('POST','public/applications',{...owner,loadId:load},201)).reference;
-  assert.equal((await call('GET','public/board')).trucks[0].phone,undefined);
+  await call('GET','admin/export',undefined,401);
+  await call('GET','admin/matches/'+load,undefined,401);
+  const board=await call('GET','public/board');
+  assert.deepEqual(Object.keys(board).sort(),['loads','trucks']);
+  for(const listing of [...board.loads,...board.trucks]){
+    for(const field of ['phone','email','contactName','vehicleNo','token','trackingToken','agreementToken']){
+      assert.equal(Object.hasOwn(listing,field),false,'private field on public board: '+field);
+    }
+  }
   await call('POST','admin/login',{password:env.BROKER_ADMIN_PASSWORD});
   await call('PATCH','admin/applications/'+apl+'/status',{status:'shortlisted'});
   assert.equal((await call('GET','admin/matches/'+load)).matches[0].id,truck);
