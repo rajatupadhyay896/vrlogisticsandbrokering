@@ -68,7 +68,7 @@ public class TruckerAccounts extends Records {
     check(affected == 1, "Too many requests. Please try later.", 429);
   }
 
-  private void verifyService(String path, String form, String expected) {
+  private void verifyService(String path, String form, String expected, String phone) {
     var request =
         HttpRequest.newBuilder(
                 URI.create("https://verify.twilio.com/v2/Services/" + service + "/" + path))
@@ -84,8 +84,11 @@ public class TruckerAccounts extends Records {
       if (expected.equals("approved") && in(String.valueOf(response.statusCode()), "400", "404"))
         throw new Failure("Code invalid or expired.", 400);
       check(response.statusCode() / 100 == 2, "SMS verification is unavailable.", 503);
+      var verification = JSON.readTree(response.body());
       check(
-          expected.equals(JSON.readTree(response.body()).path("status").asText()),
+          verification != null && expected.equals(verification.path("status").asText())
+              && phone.equals(verification.path("to").asText())
+              && service.equals(verification.path("service_sid").asText()),
           "Code invalid or expired.",
           400);
     } catch (InterruptedException e) {
@@ -149,10 +152,10 @@ public class TruckerAccounts extends Records {
     String form = "To=" + URLEncoder.encode(phone, StandardCharsets.UTF_8);
     if (send) {
       limit("cooldown/" + phone, 1, 60);
-      verifyService("Verifications", form + "&Channel=sms", "pending");
+      verifyService("Verifications", form + "&Channel=sms", "pending", phone);
       return result(200).body(obj("sent", true));
     }
-    verifyService("VerificationCheck", form + "&Code=" + code, "approved");
+    verifyService("VerificationCheck", form + "&Code=" + code, "approved", phone);
     jdbc.update("insert into trucker_profile(phone) values (?) on conflict do nothing", phone);
     jdbc.update(
         "delete from trucker_session where expires_at<=now() or fingerprint=?", fingerprint(req));

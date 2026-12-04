@@ -7,7 +7,7 @@ const serviceGroups = [
   ]},
   {title:['Run Your Truck','ट्रक मालिकों के लिए'],links:[
     ['find-loads','Find Loads','लोड खोजें'],['list-truck','List Your Truck','अपना ट्रक दर्ज करें'],
-    ['truck-owners','Find a Return Load','वापसी का लोड खोजें'],['account','Trucker Account','ट्रक मालिक का खाता']
+    ['truck-owners','Find a Return Load','वापसी का लोड खोजें'],['account','Create Account / Sign In','खाता बनाएँ / लॉग इन करें']
   ]},
   {title:['Operations','संचालन'],links:[
     ['warehouse','Warehouse & Labour','गोदाम और श्रमिक'],['driver','Driver Updates','ड्राइवर अपडेट'],
