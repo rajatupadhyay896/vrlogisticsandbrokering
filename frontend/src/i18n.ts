@@ -1,5 +1,12 @@
 /* Setu Supply Chain Solutions bilingual interface. Static English source remains the canonical UI and data schema. */
 const translations = {
+  "Bank reference or receipt number":"बैंक लेनदेन या रसीद का नंबर",
+  "Enter a valid bank reference or receipt number.":"बैंक लेनदेन या रसीद का सही नंबर दर्ज करें।",
+  "Enter the amount in whole rupees.":"राशि पूरे रुपये में दर्ज करें।",
+  "Confirm the truck owner's payment beneficiary first.":"पहले ट्रक मालिक से पुष्टि करें कि भुगतान किसे करना है।",
+  "This payment reference is already recorded on this trip.":"इस ट्रिप में यह लेनदेन नंबर पहले से दर्ज है।",
+  "Have you checked that this payment reached your bank account?":"क्या आपने जाँच लिया है कि यह राशि आपके बैंक खाते में आ गई है?",
+  "Have you confirmed the beneficiary with the truck owner on a previously verified number and checked the transfer in your bank records?":"क्या आपने ट्रक मालिक के पहले से सत्यापित नंबर पर बात करके भुगतान पाने वाले की पुष्टि की और बैंक रिकॉर्ड में लेनदेन जाँचा है?",
   "Loading trip details…":"ट्रिप की जानकारी खुल रही है…",
   "Trip details temporarily unavailable":"अभी ट्रिप की जानकारी नहीं मिल रही है",
   "Please try again later or call the freight desk.":"कुछ देर बाद फिर कोशिश करें या सेतु की टीम को फ़ोन करें।",

@@ -128,8 +128,20 @@ class Trips extends Records {
     ObjectNode t = need(db, "trips", id), q = need(db, "quotes", s(t, "quoteId"));
     String side = s(b, "side");
     check(in(side, "customer", "trucker"), "Select a payment side.");
+    check(s(b, "amount").matches("[0-9]{1,15}"), "Enter the amount in whole rupees.");
     long amount = money(b, "amount");
     boolean customer = side.equals("customer");
+    String reference = s(b, "reference").strip();
+    check(b.path("reference").isTextual() && reference.matches("[A-Za-z0-9][A-Za-z0-9 ./_-]{0,99}"),
+        "Enter a valid bank reference or receipt number.");
+    boolean confirmed = b.path("beneficiaryConfirmed").isBoolean()
+        && b.path("beneficiaryConfirmed").booleanValue();
+    check(customer || confirmed, "Confirm the truck owner's payment beneficiary first.");
+    String normalized = reference.replace(" ", "");
+    for (var entry : t.path("paymentHistory")) {
+      check(!normalized.equalsIgnoreCase(s(entry, "reference").replace(" ", "")),
+          "This payment reference is already recorded on this trip.", 409);
+    }
     String key = customer ? "customerReceived" : "truckerPaid";
     long paid = t.path(key).asLong();
     check(
@@ -147,7 +159,9 @@ class Trips extends Records {
                 "amount",
                 amount,
                 "reference",
-                field(b, "reference", 100),
+                reference,
+                "beneficiaryConfirmed",
+                !customer && confirmed,
                 "at",
                 now()));
     event(db, "payment", id, customer ? "Customer receipt recorded" : "Trucker payment recorded");

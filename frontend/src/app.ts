@@ -160,9 +160,12 @@ async function doRequestReview(id,status){
 async function submitTripPayment(form){
  const id=form.dataset.trip,side=form.dataset.side;
  const body=formValues(form);
- if(!confirm('Have you independently verified that this payment '+(side==='customer'?'was received':'was sent')+'?'))return;
+ const confirmation=side==='customer'
+   ? 'Have you checked that this payment reached your bank account?'
+   : 'Have you confirmed the beneficiary with the truck owner on a previously verified number and checked the transfer in your bank records?';
+ if(!confirm(t(confirmation)))return;
  try{
-  await api('admin/trips/'+encodeURIComponent(id)+'/payments',{method:'POST',body:JSON.stringify({side,amount:body.amount,reference:body.reference})});
+  await api('admin/trips/'+encodeURIComponent(id)+'/payments',{method:'POST',body:JSON.stringify({side,amount:body.amount,reference:body.reference,beneficiaryConfirmed:side==='trucker'})});
   await refreshTrip(id);toast('Verified ledger entry recorded.');
  }catch(e){toast(e.message);}
 }

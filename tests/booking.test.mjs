@@ -84,7 +84,20 @@ test('Spring Boot with PostgreSQL handles a booking from enquiry through POD and
   assert.equal(await call('GET','admin/documents/'+doc),'%PDF-sample');
   for(const status of ['pod_submitted','pod_accepted'])await call('PATCH',broker+'/status',{status});
   await call('PATCH',broker+'/status',{status:'closed'},409);
-  for(const [side,amount] of [['customer',45000],['trucker',42000]])await call('POST',broker+'/payments',{side,amount});
+  const ledger=broker+'/payments';
+  const payout={side:'trucker',amount:2000,reference:'TEST-ADV',beneficiaryConfirmed:true};
+  await call('POST',ledger,{...payout,beneficiaryConfirmed:false},400);
+  await call('POST',ledger,{...payout,reference:''},400);
+  await call('POST',ledger,{...payout,amount:1.5},400);
+  const retries=await Promise.all([1,2].map(()=>fetch(base+'/api/freight/'+ledger,{
+    method:'POST',headers:{'Content-Type':'application/json',cookie},body:JSON.stringify(payout)
+  })));
+  assert.deepEqual(retries.map(r=>r.status).sort(),[200,409]);
+  await call('POST',ledger,{...payout,reference:' test- adv '},409);
+  await call('POST',ledger,{side:'customer',amount:45000,reference:'TEST-IN'});
+  const settled=await call('POST',ledger,{...payout,amount:40000,reference:'TEST-BAL'});
+  assert.equal(settled.trip.paymentHistory.length,3);
+  assert.equal(settled.trip.paymentHistory[0].beneficiaryConfirmed,true);
   await call('PATCH',broker+'/status',{status:'closed'});
   assert.equal((await call('GET','admin/dashboard')).summary.expectedSpread,3000);
   assert.equal((await call('GET','admin/export')).trips[0].status,'closed');

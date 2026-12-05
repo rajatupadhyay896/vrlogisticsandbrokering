@@ -97,7 +97,7 @@ export function paymentForm(trip,dash,side){
  const max=Math.max(0,side==='customer'?(q?.customerRate||0)-trip.customerReceived:(q?.truckerRate||0)-trip.truckerPaid);
  return '<form id="trip-payment-form" data-trip="'+esc(trip.id)+'" data-side="'+esc(side)+'"><div class="form-grid">'+
  field('Amount received / paid (₹)','amount',{type:'number',min:1,step:1,required:true,placeholder:'Balance: '+rupees(max)})+
- field('UTR / bank reference','reference',{placeholder:'Optional payment reference'})+
+ field('Bank reference or receipt number','reference',{required:true})+
  '</div><p class="fine">Outstanding amount: <strong>'+rupees(max)+'</strong>. Record this only after checking the actual bank receipt/payment. It does not initiate a transfer.</p>'+
  '<div class="form-actions"><button class="btn primary" type="submit" '+(max<=0?'disabled':'')+'>Record payment</button></div></form>';
 }
