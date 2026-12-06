@@ -233,7 +233,7 @@ const translations = {
   "PRIVATE BROKER CONTROL CENTER":"निजी ब्रोकर कंट्रोल सेंटर",
   "THE":"ब्रोकर",
   "BROKER DESK.":"डेस्क।",
-  "One private operations desk for truck availability, customer load requests, matching and freight quotations.":"ट्रकों की उपलब्धता, ग्राहक की रिक्वेस्ट, गाड़ी मिलान और भाड़े का कोटेशन—सब एक जगह।",
+  "One private operations desk for truck availability, customer load requests, matching and freight quotations.":"ट्रकों की उपलब्धता, ग्राहक की रिक्वेस्ट, गाड़ी मिलान और भाड़े का कोटेशन एक जगह देखें।",
   "AUTHORISE ACCESS":"लॉगिन आवश्यक",
   "CONTROL THE NETWORK.":"अपने नेटवर्क को संभालें।",
   "Contact details, supply availability and quotation margins remain visible only after broker login.":"संपर्क नंबर, उपलब्ध गाड़ियाँ और भाड़े का मार्जिन केवल ब्रोकर लॉगिन के बाद दिखाई देंगे।",

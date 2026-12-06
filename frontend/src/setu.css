@@ -8,7 +8,7 @@ body,.btn,button,input,select,textarea,.site-wrap h1,.site-wrap h2,.site-wrap h3
 .dispatch p{color:#405860;font-size:clamp(17px,1.6vw,21px);line-height:1.6}
 .dispatch-actions{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 14px}.dispatch-actions a{min-height:48px}
 .owner-link{text-decoration:underline;color:#195c4e;font-weight:600}
-.dispatch-board{overflow:hidden;border:1px solid var(--setu-line);border-radius:12px;background:#fcfbf7}
+.dispatch-board{overflow:hidden;border:1px solid var(--setu-line);border-radius:3px;background:var(--panel)}
 .dispatch-panel{background:var(--setu-ink);color:white;padding:clamp(20px,3vw,36px)}
 .dispatch-panel h2{font-size:clamp(23px,3vw,32px);color:inherit;margin:0 0 15px}
 .dispatch-lane{display:grid;gap:4px}.dispatch-lane a{display:block;color:white;padding:12px 0;border-top:1px solid #527080;font-weight:600}.dispatch-lane a::after{content:"↗";float:right;color:#edb878}
@@ -23,7 +23,7 @@ body,.btn,button,input,select,textarea,.site-wrap h1,.site-wrap h2,.site-wrap h3
 .service-desk header h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.08;margin-bottom:12px}
 .service-desk header p{margin-bottom:18px}
 .service-desk label{display:grid;gap:5px;font-weight:600;min-width:0}
-.service-desk input{width:100%;max-width:100%;min-height:44px;padding:8px 12px;border:1px solid #a8b1b4;border-radius:6px}
+.service-desk input{width:100%;max-width:100%;min-height:44px;padding:8px 12px;border:1px solid #a8b1b4;border-radius:3px}
 .route-inputs,.tracking-entry{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:18px 0}
 .route-inputs label,.tracking-entry label{flex:1 1 170px}
 .lane-result{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0;border-top:1px solid #d6dedf;overflow-wrap:anywhere}
@@ -34,7 +34,7 @@ body,.btn,button,input,select,textarea,.site-wrap h1,.site-wrap h2,.site-wrap h3
 .home-guide{padding-block:32px 60px;color:var(--setu-ink)}
 .home-guide h2{font-size:clamp(26px,3vw,38px);margin:0 0 20px}
 .guide-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.guide-grid article{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:12px;background:#f2f6f4;border-top:3px solid var(--setu-teal);border-radius:4px;padding:22px}
+.guide-grid article{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:12px;background:var(--panel);border-top:3px solid var(--setu-teal);border-radius:3px;padding:22px}
 .guide-grid h3{font-size:22px;line-height:1.25;margin:0}
 .guide-grid p,.home-faq p{color:#405860;line-height:1.55;margin:0}
 .guide-grid a{color:var(--setu-teal);font-weight:700;align-self:start;padding-block:10px}
@@ -55,14 +55,14 @@ body,.btn,button,input,select,textarea,.site-wrap h1,.site-wrap h2,.site-wrap h3
 
 
 :root{--bg:#fff;--bg2:#fafcf8;--text:var(--setu-ink);--line:var(--setu-line);--lime:var(--setu-green)}
-body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid article{background:#fcfbf7}
+body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid article{background:var(--panel)}
 .site-wrap :is(strong,small,th,td,label,.eyebrow,.status-pill,.stat,.route),.modal :is(strong,small,label){font-family:var(--setu-font)}
 .dispatch h1,.site-wrap h2,.site-wrap h3{letter-spacing:-.035em}
 [lang=hi] .site-wrap :is(h1,h2,h3){letter-spacing:normal}
 .site-wrap .btn.primary,.modal .btn.primary,.site-wrap .language-switch button.active,.site-wrap .admin-tabs button.active{color:#fff;background:var(--setu-green);border-color:var(--setu-green);box-shadow:none}
 .site-wrap .btn.primary:hover,.modal .btn.primary:hover{background:#093c29;border-color:#093c29}
-.site-wrap .site-nav a.active{background:#fff2e6;color:#573217;box-shadow:none}
-.dispatch-panel{background:#f7fbed;color:var(--setu-ink);border-top:4px solid var(--setu-orange)}
+.site-wrap .site-nav a.active{background:var(--panel);color:#573217;box-shadow:none}
+.dispatch-panel{background:var(--panel);color:var(--setu-ink);border-top:4px solid var(--setu-orange)}
 .dispatch-lane a{color:var(--setu-ink);border-color:#ccd7c1}.dispatch-lane a::after{color:#365e19}
 .guide-grid article{border:1px solid var(--line);border-top:4px solid var(--setu-orange)}
 .service-desk header{border-color:var(--setu-orange)}
@@ -142,7 +142,7 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
 }
 
 .home-entry{padding-block:clamp(18px,3vw,44px) 12px}
-.freight-intro{display:grid;overflow:hidden;border-radius:16px;background:#123828;color:#fff}
+.freight-intro{display:grid;overflow:hidden;border-radius:3px;background:#123828;color:#fff}
 .freight-intro-copy{align-self:center;padding:clamp(24px,4vw,64px)}
 .site-wrap .freight-intro h1{font-size:clamp(2.5rem,5vw,4.9rem);line-height:1.04;letter-spacing:-.055em;text-transform:none;color:white;margin:0}
 [lang=hi] .site-wrap .freight-intro h1{line-height:1.24;letter-spacing:normal}
@@ -153,17 +153,17 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
 .freight-photo{height:clamp(145px,37vw,240px)}
 .freight-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
 .warehouse{max-width:1200px}
-.warehouse header{background:#123828;border:0;border-radius:16px;padding:clamp(24px,4vw,56px)}
+.warehouse header{background:#123828;border:0;border-radius:3px;padding:clamp(24px,4vw,56px)}
 .warehouse header :is(h1,p){color:white}
 .warehouse header h1{text-transform:none}
-.warehouse-sections section{padding:20px;background:#f6f8f3;border:1px solid #d7e2d4;border-radius:10px}
+.warehouse-sections section{padding:20px;background:var(--panel);border:1px solid #d7e2d4;border-radius:3px}
 .warehouse-sections h2,.warehouse-enquiry h2{text-transform:none;line-height:1.25;font-size:clamp(1.45rem,2.4vw,2rem)}
 .warehouse-sections p,.warehouse-sections li{line-height:1.6}
 .warehouse-sections ul{padding-left:1.25rem}
-.warehouse-enquiry{padding:clamp(18px,3vw,42px);border:1px solid var(--line);border-radius:12px}
+.warehouse-enquiry{padding:clamp(18px,3vw,42px);border:1px solid var(--line);border-radius:3px}
 .warehouse-form{margin-top:1.4rem}
 .warehouse-form input{scroll-margin-top:100px}
-.warehouse-form textarea{border:1px solid #a8b1b4;border-radius:6px;padding:.6rem}
+.warehouse-form textarea{border:1px solid #a8b1b4;border-radius:3px;padding:.6rem}
 @media(min-width:720px){
   .freight-intro{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
   .freight-photo{height:auto;position:relative;min-height:315px}
@@ -171,11 +171,11 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
 }
 
 /* The brand colours follow the same roles across both languages and all portals. */
-.site-wrap .page-heading{background:#fcfaf6;border-bottom:1px solid #e9ded2}
+.site-wrap .page-heading{background:var(--panel);border-bottom:1px solid #e9ded2}
 .page-heading .eyebrow::before,.service-desk header::before{background:var(--setu-orange)}
 .site-wrap .page-heading h1 span,.section-head h2{color:var(--setu-green)}
 .site-wrap :is(.surface-head,.warehouse-enquiry){border-top:3px solid var(--setu-orange)}
-.site-wrap .site-footer{border-top:3px solid var(--setu-orange);background:#f5f8f4}
+.site-wrap .site-footer{border-top:3px solid var(--setu-orange);background:var(--panel)}
 .site-wrap :is(a,button,summary):focus-visible,.modal :is(a,button):focus-visible{outline:3px solid var(--setu-orange-ink);outline-offset:3px}
 .site-wrap :is(input,select,textarea):focus,.modal :is(input,select,textarea):focus{border-color:var(--setu-orange-ink);box-shadow:none}
 .freight-intro{border-bottom:4px solid var(--setu-orange)}
@@ -207,17 +207,17 @@ body,.site-wrap,.site-header,.page-heading,.load-home-section,.guide-grid articl
 .service-directory{margin-top:clamp(20px,3vw,40px)}
 .service-directory h2{margin:0 0 12px;font-size:clamp(1.5rem,3vw,2.25rem);text-transform:none}
 .directory-groups{display:grid;gap:12px}
-.directory-groups section{min-width:0;padding:16px;border:1px solid var(--line);border-radius:10px}
+.directory-groups section{min-width:0;padding:16px;border:1px solid var(--line);border-radius:3px}
 .directory-groups h3{margin:0 0 8px;color:var(--setu-green);font-size:1.15rem;text-transform:none}
 .directory-groups ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;gap:6px;padding:0;margin:0}
-.directory-groups a{display:flex;align-items:center;min-height:44px;height:100%;padding:8px 10px;background:#f2f7f3;border-radius:5px;font-size:1rem;line-height:1.35;font-weight:600;color:#16472e}
-.directory-groups a:hover{background:#e2efe5;text-decoration:underline}
+.directory-groups a{display:flex;align-items:center;min-height:44px;height:100%;padding:8px 10px;background:var(--panel);border-radius:3px;font-size:1rem;line-height:1.35;font-weight:600;color:#16472e}
+.directory-groups a:hover{background:var(--panel);text-decoration:underline}
 @media(min-width:850px){.directory-groups{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 :root{--paper:#f8f6f0;--panel:#fcfbf7;--line:#d4d7cd;--bg:var(--paper)}
 body,.site-wrap,.site-wrap .page,.site-wrap .section,.site-wrap .load-home-section{background:var(--paper)}
 .site-wrap .site-header,.site-nav.open,.surface,.empty-state,.modal{background:var(--panel)}
-.site-wrap .site-footer{background:#eeede6}
+.site-wrap .site-footer{background:var(--panel)}
 .site-wrap :is(.freight-intro,.warehouse header,.surface,.empty-state,.mobile-load-filters,.listing,.load-card,.stat,.warehouse-enquiry,.detail-box),.modal{border-radius:2px}
 .site-wrap :is(button,.btn,select,input,textarea,.language-switch,.site-nav a),.modal :is(button,input,select,textarea){border-radius:3px}
 .site-wrap :is(a,button),.modal :is(a,button){transition:none}
