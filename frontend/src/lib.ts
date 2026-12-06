@@ -18,14 +18,14 @@ export const statusNames={
 export const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const rupees = v => '₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:0});
 export const fmt = v => {
-  if(!v)return '—';
+  if(!v)return '–';
   const d=new Date(String(v).slice(0,10)+'T12:00:00');
-  return Number.isNaN(+d)?'—':d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  return Number.isNaN(+d)?'–':d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
 };
 export const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 export const inDays = n => {const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 export const onlyNumbers = v => String(v??'').replace(/\D/g,'');
-export const percent=(n,d)=>d?((n/d)*100).toFixed(1)+'%':'—';
+export const percent=(n,d)=>d?((n/d)*100).toFixed(1)+'%':'–';
 export const chip=(status)=>'<span class="status-pill '+(['available','accepted','booked'].includes(status)?'':(['new','draft','unavailable'].includes(status)?'muted':(['declined','closed','rejected'].includes(status)?'red':'gold')))+'">'+esc(statusNames[status]||status)+'</span>';
 type FieldOptions={required?:boolean;value?:unknown;options?:string[][];textarea?:boolean;placeholder?:string;type?:string;min?:number;max?:number;step?:number;autocomplete?:string;full?:boolean;hint?:string};
 export const field=(label:string,name:string,opts:FieldOptions={})=>{
@@ -72,7 +72,7 @@ export async function api(path:string,options:RequestInit={}){
   if(!result.ok)throw new ApiError(t(payload.error||'Request failed.'),result.status);
   return payload;
 }
-export const faqSide=(title,description,items)=>'<aside class="surface"><div class="info-side"><h3>'+title+'</h3><p>'+description+'</p><div class="checklist">'+items.map(([t,d])=>'<div class="check-item"><span class="check">✓</span><div><b>'+t+'</b>'+d+'</div></div>').join('')+'</div><div class="divider"></div><div class="safety-note">Setu Supply Chain Solutions confirms rates and truck placements individually. Submitting information does not guarantee a booking or create a binding quotation.</div></div></aside>';
+export const faqSide=(title,description,items)=>'<aside class="surface"><div class="info-side"><h3>'+title+'</h3><p>'+description+'</p><div class="checklist">'+items.map(([t,d])=>'<div class="check-item"><div><b>'+t+'</b>'+d+'</div></div>').join('')+'</div><div class="divider"></div><div class="safety-note">Setu Supply Chain Solutions confirms rates and truck placements individually. Submitting information does not guarantee a booking or create a binding quotation.</div></div></aside>';
 export const digitsPhone=v=>{const p=onlyNumbers(v).slice(0,15);return p.length===10?'91'+p:p;};
 export const whatsapp = (phone,text) => 'https://wa.me/'+digitsPhone(phone)+'?text='+encodeURIComponent(text);
 export const mailto = (email,subject,text) => 'mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);

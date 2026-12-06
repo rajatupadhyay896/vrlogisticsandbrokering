@@ -34,18 +34,40 @@ export function Services({owner,board}:{owner:boolean;board:Board|null}){
 }
 const stages={assigned:'Vehicle assigned',loaded:'Loaded',in_transit:'On the way',delivered:'Unloaded',pod_submitted:'POD submitted',pod_accepted:'POD accepted',closed:'Closed'};
 type Snapshot={id:string;origin:string;destination:string;status:string;checkIn?:{location:string;at:string};milestones:{at:string;status:string}[]};
+function TripSummary({trip}:{trip:Snapshot}){
+  const w=useWords();
+  const date=(at:string)=>new Date(at).toLocaleString(getLanguage()==='hi'?'hi-IN':'en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'});
+  return <><h2>{trip.origin} → {trip.destination}</h2><p>{trip.id} · {t(stages[trip.status]||trip.status)}</p><h3>{w('Last driver check-in','ड्राइवर की आख़िरी सूचना')}</h3><p>{trip.checkIn?trip.checkIn.location+' · '+date(trip.checkIn.at):w('Awaiting the first location update.','पहली लोकेशन की प्रतीक्षा है।')}</p>
+  <h3>{w('Shipment milestones','खेप की प्रगति')}</h3><ol>{trip.milestones.map((m,i)=><li key={i}>{t(stages[m.status]||m.status)} · {date(m.at)}</li>)}</ol></>;
+}
+
+export function TrackingExample(){
+  const w=useWords();
+  const [step,setStep]=useState(1);
+  const events=[
+    {at:'2026-12-01T07:00:00+05:30',status:'assigned'},
+    {at:'2026-12-01T09:00:00+05:30',status:'loaded'},
+    {at:'2026-12-01T11:30:00+05:30',status:'in_transit'},
+    {at:'2026-12-01T14:15:00+05:30',status:'delivered'}
+  ];
+  const locations=[null,'Bhiwandi','Khalapur','Pune'];
+  return <details className="tracking-example"><summary>{w('Try a shipment tracking example','उदाहरण देखें: माल की ट्रैकिंग')}</summary>
+    <p>{w('This sample trip shows what a customer sees after dispatch.','इस उदाहरण में देखें कि गाड़ी रवाना होने के बाद ग्राहक को क्या जानकारी मिलती है।')}</p>
+    <label>{w('Trip stage','ट्रिप का चरण')} <select value={step} onChange={e=>setStep(Number(e.target.value))}>{events.map((event,index)=><option value={index} key={event.status}>{t(stages[event.status])}</option>)}</select></label>
+    <div aria-live="polite"><TripSummary trip={{id:'DEMO',origin:'Bhiwandi',destination:'Pune',status:events[step].status,milestones:events.slice(0,step+1),checkIn:locations[step]?{location:locations[step],at:events[step].at}:undefined}}/></div>
+  </details>;
+}
 export function Tracking({token}:{token:string}){
   const w=useWords(),[input,setInput]=useState(''),[invalid,setInvalid]=useState(false),[retry,setRetry]=useState(0);
   const [trip,setTrip]=useState<Snapshot|null>(null),[error,setError]=useState(false);
   useEffect(()=>{let active=true;setTrip(null);setError(false);
     if(token)api('public/tracking/'+encodeURIComponent(token)).then(data=>{if(active)setTrip(data);}).catch(()=>{if(active)setError(true);});
     return ()=>{active=false;};},[token,retry]);
-  const date=(at:string)=>new Date(at).toLocaleString(getLanguage()==='hi'?'hi-IN':'en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'});
   return <section className="service-desk container" data-react-i18n=""><header><h1>{w('Track a shipment','माल कहाँ पहुँचा, देखें')}</h1><p>{w('Use the customer link shared by your broker. Times are shown in India Standard Time.','अपने ब्रोकर का भेजा हुआ ग्राहक लिंक इस्तेमाल करें। समय भारतीय मानक समय में है।')}</p></header>
   <form className="tracking-entry" onSubmit={e=>{e.preventDefault();const code=input.trim().split('#track/').pop()||'';if(!/^[A-Za-z0-9_-]{25,60}$/.test(code)){setInvalid(true);return;}setInvalid(false);location.hash='track/'+code;}}>
   <label>{w('Customer link or code','ग्राहक लिंक या कोड')}<input required value={input} onChange={e=>setInput(e.target.value)}/></label><button className="btn primary">{w('View shipment','स्थिति देखें')}</button></form>
   {invalid&&<p role="alert">{w('Enter a valid customer tracking code.','सही ग्राहक ट्रैकिंग कोड दर्ज करें।')}</p>}
-  {token&&<div aria-live="polite" className="surface surface-body">{trip?<><h2>{trip.origin} → {trip.destination}</h2><p>{trip.id} · {t(stages[trip.status]||trip.status)}</p><h3>{w('Last driver check-in','ड्राइवर की आख़िरी सूचना')}</h3><p>{trip.checkIn?trip.checkIn.location+' · '+date(trip.checkIn.at):w('Awaiting the first location update.','पहली लोकेशन की प्रतीक्षा है।')}</p>
-  <h3>{w('Shipment milestones','खेप की प्रगति')}</h3><ol>{trip.milestones.map((m,i)=><li key={i}>{t(stages[m.status]||m.status)} · {date(m.at)}</li>)}</ol></>:<p>{error?w('Tracking unavailable. Check the link with dispatch or retry.','जानकारी उपलब्ध नहीं है। लिंक जाँचें या दोबारा कोशिश करें।'):w('Loading shipment…','जानकारी लोड हो रही है…')}</p>}
+  {!token&&<TrackingExample/>}
+  {token&&<div aria-live="polite" className="surface surface-body">{trip?<TripSummary trip={trip}/>:<p className={error?'':'pending-lines'}>{error?w('Tracking unavailable. Check the link with dispatch or retry.','जानकारी उपलब्ध नहीं है। लिंक जाँचें या दोबारा कोशिश करें।'):w('Loading shipment…','जानकारी लोड हो रही है…')}</p>}
   {(trip||error)&&<button className="btn" onClick={()=>setRetry(n=>n+1)}>{w('Refresh status','स्थिति फिर से देखें')}</button>}</div>}</section>;
 }

@@ -4,14 +4,14 @@ const STEPS=['assigned','loaded','in_transit','delivered','pod_submitted','pod_a
 const labels={assigned:'Vehicle assigned',loaded:'Loaded',in_transit:'On the way',delivered:'Unloaded',pod_submitted:'POD submitted',pod_accepted:'POD accepted',closed:'Closed'};
 const TYPES=[['pod','POD / delivery receipt'],['loading','Loading photo / evidence'],['unloading','Unloading photo / evidence'],['vehicle','Vehicle documents / RC'],['clearance','Permit / clearance'],['other','Other trip document']];
 const chipStatus=(s)=>'<span class="status-pill '+(s==='pending'?'gold':s==='rejected'?'red':s==='closed'?'muted':'')+'">'+esc(labels[s]||s)+'</span>';
-const contact=(phone)=>phone?'<a class="call-number" href="tel:+'+esc(digitsPhone(phone))+'">+'+esc(digitsPhone(phone))+' ☎</a>':'—';
+const contact=(phone)=>phone?'<a class="call-number" href="tel:+'+esc(digitsPhone(phone))+'">+'+esc(digitsPhone(phone))+'</a>':'–';
 const detail=(name,value)=>'<div class="detail-box"><small>'+esc(name)+'</small><strong>'+value+'</strong></div>';
 const table=(headers,rows)=>'<div class="table-scroller"><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.join(''):'<tr><td colspan="'+headers.length+'"><div class="empty">No records yet.</div></td></tr>')+'</tbody></table></div>';
 export function tripsPanel(dash){
  const tripRows=(dash.trips||[]).map(trip=>{
   const q=dash.quotes.find(x=>x.id===trip.quoteId),l=dash.loads.find(x=>x.id===trip.loadId);
   return '<tr><td><strong>'+esc(trip.id)+'</strong><small>'+esc(trip.vehicleNo||'Vehicle no. pending')+'</small></td>'+
-   '<td><strong>'+esc(l?.origin||'—')+' → '+esc(l?.destination||'—')+'</strong><small>'+esc(l?.material||'—')+'</small></td>'+
+   '<td><strong>'+esc(l?.origin||'–')+' → '+esc(l?.destination||'–')+'</strong><small>'+esc(l?.material||'–')+'</small></td>'+
    '<td>'+chipStatus(trip.status)+'</td><td>'+rupees(trip.customerReceived)+'<small>Customer received</small></td><td>'+
    rupees(trip.truckerPaid)+'<small>Owner paid</small></td><td><button class="table-btn" data-action="trip-detail" data-id="'+esc(trip.id)+'">Manage trip ↗</button></td></tr>';
  });
@@ -26,7 +26,7 @@ export function driverRequestsPanel(dash){
   return '<tr><td><strong>'+esc(r.id)+'</strong><small>'+fmt(r.createdAt)+'</small></td>'+
    '<td>'+esc(trip?.id||r.tripId)+'</td><td><strong>'+(r.type==='halt'?'En-route halt':'Payment request')+'</strong><small>'+
    (r.type==='payment'?rupees(r.amount):esc(r.location))+'</small></td>'+
-   '<td>'+esc(r.reason||r.notes||'—')+'</td><td>'+chipStatus(r.status)+'</td>'+
+   '<td>'+esc(r.reason||r.notes||'–')+'</td><td>'+chipStatus(r.status)+'</td>'+
    '<td><div class="admin-actions">'+(r.status==='pending'?btn('Approve','request-status','data-id="'+esc(r.id)+'" data-status="approved"','btn small')+btn('Reject','request-status','data-id="'+esc(r.id)+'" data-status="rejected"','btn small danger'):'')+
    (r.status==='approved'?btn('Resolve','request-status','data-id="'+esc(r.id)+'" data-status="resolved"','btn small'):'')+'</div></td></tr>';
  });
@@ -37,10 +37,10 @@ export function documentPanel(dash){
  const docs=(dash.documents||[]).map(doc=>{
   const trip=dash.trips.find(x=>x.id===doc.tripId),truck=dash.trucks.find(x=>x.id===doc.truckId);
   return '<tr><td><strong>'+esc(doc.name)+'</strong><small>'+esc(doc.kind)+' · '+Math.ceil(doc.size/1024)+' KB</small></td>'+
-   '<td>'+esc(trip?.id||truck?.id||'—')+'</td><td>'+esc(doc.submittedBy||'—')+'</td><td>'+fmt(doc.createdAt)+'</td>'+
+   '<td>'+esc(trip?.id||truck?.id||'–')+'</td><td>'+esc(doc.submittedBy||'–')+'</td><td>'+fmt(doc.createdAt)+'</td>'+
    '<td><button class="table-btn" data-action="download-document" data-id="'+esc(doc.id)+'">Download securely ↓</button></td></tr>';
  });
- return '<section class="surface"><div class="surface-head"><div><h3>Private document vault</h3><p>Vehicle records, permits, loading evidence and POD files — never published publicly.</p></div>'+
+ return '<section class="surface"><div class="surface-head"><div><h3>Private document vault</h3><p>Vehicle records, permits, loading evidence and POD files · never published publicly.</p></div>'+
  btn('+ Add document','upload-broker-doc','','btn primary small')+'</div>'+
  table(['Document / Category','Linked trip or truck','Uploaded by','Date','File'],docs)+
  '<p class="fine" style="padding:0 20px 18px">Accepted types: JPEG, PNG, WebP and PDF · up to 3 MB per file. Uploaded documents require manual verification.</p></section>';
@@ -54,8 +54,8 @@ export function tripDetail(dash,trip){
  const phone=t?.phone||'',customerPhone=l?.phone||'';
  const head='<p class="fine">Private broker view. Only share the driver link with the assigned driver or truck owner.</p>'+
   '<div class="detail-grid">'+
-  detail('Route',esc(l?.origin||'—')+' → '+esc(l?.destination||'—'))+
-  detail('Vehicle',esc(trip.vehicleNo||t?.vehicleNo||'—'))+
+  detail('Route',esc(l?.origin||'–')+' → '+esc(l?.destination||'–'))+
+  detail('Vehicle',esc(trip.vehicleNo||t?.vehicleNo||'–'))+
   detail('Current stage',esc(labels[trip.status]||trip.status))+
   detail('Trucker contact',contact(phone))+
   detail('Customer contact',contact(customerPhone))+
@@ -72,7 +72,7 @@ export function tripDetail(dash,trip){
  '<div class="inline-actions">'+
  btn('Copy driver link','copy-driver-link','data-id="'+esc(trip.id)+'"','btn primary small')+
  btn('Replace driver link','replace-driver-link','data-id="'+esc(trip.id)+'"','btn small')+
- (phone?'<a class="btn small" href="'+esc(whatsapp(phone,'Setu Supply Chain Solutions trip '+trip.id+' — submit updates, halts, payment requests and POD here: '+driverLink))+'" target="_blank" rel="noopener noreferrer">WhatsApp driver link ↗</a>':'')+
+ (phone?'<a class="btn small" href="'+esc(whatsapp(phone,'Setu Supply Chain Solutions trip '+trip.id+' · submit updates, halts, payment requests and POD here: '+driverLink))+'" target="_blank" rel="noopener noreferrer">WhatsApp driver link ↗</a>':'')+
  '</div><div class="info-strip" style="margin-top:12px;overflow-wrap:anywhere">'+esc(driverLink)+'</div>';
  const actions='<div class="divider"></div><h3 class="surface-subhead">Trip management</h3><div class="inline-actions">'+
  (next?btn('Next: '+labels[next],'trip-stage','data-id="'+esc(trip.id)+'" data-status="'+esc(next)+'"','btn primary small'):'<span class="status-pill">Trip closed</span>')+
@@ -140,10 +140,10 @@ export function driverView(data,token){
  '<article class="feature-card"><div class="feature-icon">▧</div><h3>Upload documents</h3><p>Send POD, clearance permits, vehicle documents or loading/unloading photos.</p>'+btn('Upload evidence','driver-file','','btn primary small')+'</article></div>'+
  '<div class="divider"></div><p class="fine"><strong>Emergency or urgent dispatch?</strong> <a class="call-number" href="tel:+917738103505">Call +91 7738103505</a>. This portal does not automatically send money or call anyone.</p></div></div>'+
  '<aside class="surface"><div class="surface-body"><h3>Trip details</h3><div class="checklist">'+
- '<div class="check-item"><span class="check">✓</span><div><b>Material</b>'+esc(t.material||'—')+'</div></div>'+
- '<div class="check-item"><span class="check">✓</span><div><b>Weight</b>'+esc(t.weightMt)+' MT</div></div>'+
- '<div class="check-item"><span class="check">✓</span><div><b>Vehicle</b>'+esc(t.vehicleNo||'—')+'</div></div>'+
- '<div class="check-item"><span class="check">✓</span><div><b>Transport customer</b>'+esc(t.customer||'—')+'</div></div></div>'+
+ '<div class="check-item"><div><b>Material</b>'+esc(t.material||'–')+'</div></div>'+
+ '<div class="check-item"><div><b>Weight</b>'+esc(t.weightMt)+' MT</div></div>'+
+ '<div class="check-item"><div><b>Vehicle</b>'+esc(t.vehicleNo||'–')+'</div></div>'+
+ '<div class="check-item"><div><b>Transport customer</b>'+esc(t.customer||'–')+'</div></div></div>'+
  '<div class="divider"></div><h3>Requests ('+requests.length+')</h3>'+
  (requests.length?requests.map(r=>'<p class="fine">'+esc(r.type==='halt'?'Halt':'Payment')+' · '+esc(r.status)+' · '+fmt(r.createdAt)+'</p>').join(''):'<p class="fine">No requests submitted.</p>')+
  '<h3>Documents ('+docs.length+')</h3>'+

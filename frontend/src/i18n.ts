@@ -1,5 +1,7 @@
 /* Setu Supply Chain Solutions bilingual interface. Static English source remains the canonical UI and data schema. */
 const translations = {
+  "Terms of Service":"सेवा की शर्तें",
+  "Privacy Policy":"गोपनीयता नीति",
   "Bank reference or receipt number":"बैंक लेनदेन या रसीद का नंबर",
   "Enter a valid bank reference or receipt number.":"बैंक लेनदेन या रसीद का सही नंबर दर्ज करें।",
   "Enter the amount in whole rupees.":"राशि पूरे रुपये में दर्ज करें।",
@@ -276,7 +278,7 @@ Object.assign(translations,{
   "Verification pending":"जाँच बाकी है",
   "SETU":"सेतु",
   "OPERATIONS.":"ऑपरेशन्स।",
-  "Your incoming customer demand, owner fleet availability, matches and quotations—under one private login.":"ग्राहकों की माँग, ट्रक मालिकों की उपलब्धता, गाड़ी मिलान और कोटेशन एक सुरक्षित लॉगिन में देखें।",
+  "Your incoming customer demand, owner fleet availability, matches and quotations under one private login.":"ग्राहकों की माँग, ट्रक मालिकों की उपलब्धता, गाड़ी मिलान और कोटेशन एक सुरक्षित लॉगिन में देखें।",
   "Broker command center":"ब्रोकर कंट्रोल सेंटर",
   "Private live workspace · Rates and contacts never appear on the public truck board.":"निजी लाइव कार्यक्षेत्र · भाड़े और संपर्क की जानकारी सार्वजनिक सूची में नहीं दिखेगी।",
   "Export records":"रिकॉर्ड डाउनलोड करें",
@@ -402,7 +404,7 @@ Object.assign(translations,{
   "not":"नहीं",
   "send any message automatically. Mark as sent only after you actually share the quote. Truck owner buy-rate is deliberately excluded.":"अपने आप नहीं भेजा जाता। कोटेशन वास्तव में भेजने के बाद ही 'भेजा' दर्ज करें। ट्रक मालिक का भाड़ा ग्राहक को नहीं दिखेगा।",
   "Mark as shared":"साझा किया दर्ज करें",
-  "Customer accepted — confirm placement":"ग्राहक ने स्वीकार किया — गाड़ी बुक करें",
+  "Customer accepted · confirm placement":"ग्राहक ने स्वीकार किया · गाड़ी बुक करें",
   "Customer declined":"ग्राहक ने मना किया",
   "No email recorded":"ईमेल दर्ज नहीं है",
   "From":"तारीख से",
@@ -437,7 +439,7 @@ Object.assign(translations,{
   "Resolve": "पूरा हुआ दर्ज करें",
   "Pending": "लंबित",
   "Private document vault": "निजी दस्तावेज़",
-  "Vehicle records, permits, loading evidence and POD files — never published publicly.": "गाड़ी के कागज़, परमिट, लोडिंग फोटो और POD — ये सार्वजनिक नहीं होंगे।",
+  "Vehicle records, permits, loading evidence and POD files · never published publicly.": "गाड़ी के कागज़, परमिट, लोडिंग फोटो और POD · ये सार्वजनिक नहीं होंगे।",
   "Add document": "दस्तावेज़ जोड़ें",
   "Upload document": "दस्तावेज़ अपलोड करें",
   "Download securely": "दस्तावेज़ डाउनलोड करें",
@@ -522,7 +524,7 @@ Object.assign(translations,{
 Object.assign(translations,{
   "Vehicle category / model": "गाड़ी की कैटेगरी / मॉडल",
   "Preferred vehicle category": "किस प्रकार की गाड़ी चाहिए?",
-  "Other / enter dimensions manually": "अन्य — लंबाई और क्षमता खुद भरें",
+  "Other / enter dimensions manually": "अन्य · लंबाई और क्षमता खुद भरें",
   "Tata Ace / mini truck (7 ft, ~0.75 MT)": "टाटा ऐस / छोटा हाथी (7 फीट, लगभग 0.75 टन)",
   "Mini pickup / compact goods carrier (8 ft, ~1 MT)": "मिनी पिकअप (8 फीट, लगभग 1 टन)",
   "Ashok Leyland Dost / Tata Intra (9 ft, ~1.5 MT)": "अशोक लेलैंड दोस्त / टाटा इंट्रा (9 फीट, लगभग 1.5 टन)",

@@ -4,6 +4,7 @@ import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import {Services,Tracking} from './Services';
 import {TruckerAccount,BookingAgreement} from './BookingAccess';
+import {SitePolicy} from './SitePolicy';
 import {Warehouse} from './Warehouse';
 import {Landing} from './Landing';
 import {HomeGuide} from './HomeGuide';
@@ -14,7 +15,7 @@ import {findLoads,selectLoads,loadCards,applicationForm} from './load-market.js'
 import {loginView,brokerView,loadDetail,truckDetail,matchingView,manualQuoteForm,shareQuote,quoteMessage,applicationDetail} from './broker.js';
 import {driverEntry,driverView,driverRequestForm,fileForm,tripDetail,paymentForm} from './operations.js';
 
-const pages=new Set(['home','find-trucks','find-loads','list-truck','post-load','broker','driver','track','transporters','truck-owners','account','warehouse']);
+const pages=new Set(['home','find-trucks','find-loads','list-truck','post-load','broker','driver','track','transporters','truck-owners','account','warehouse','terms','privacy']);
 const app=document.querySelector('#app');
 const state={page:'home',board:null,config:null,dash:null,adminTab:'overview',search:'',body:'all',busy:false,modal:null,quoteLang:'en',driverToken:'',driver:null,loadSearch:'',loadBody:'all'};
 const pageRoot=createRoot(app);
@@ -41,7 +42,7 @@ function render(){
  if(state.page==='post-load')markup=formLoad(state.board?.trucks.find(truck=>location.hash==='#post-load/'+truck.id),state.board===null);
  if(state.page==='broker')markup=state.dash?brokerView(state.dash,state.adminTab):loginView(state.config||{});
  if(state.page==='driver')markup=state.driverToken?driverView(state.driver,state.driverToken):driverEntry();
- flushSync(()=>pageRoot.render(createElement('div',{key:++viewVersion},state.page==='warehouse'?createElement(Warehouse):state.page==='account'?createElement(TruckerAccount):state.page==='agreement'?createElement(BookingAgreement,{token:location.hash.slice(11)}):state.page==='home'?createElement(Landing):state.page==='track'?createElement(Tracking,{token:location.hash.startsWith('#track/')?location.hash.slice(7):''}):['truck-owners','transporters'].includes(state.page)?createElement(Services,{owner:state.page==='truck-owners',board:state.board}):null,createElement('div',{dangerouslySetInnerHTML:{__html:markup}}),state.page==='home'?createElement(HomeGuide):null)));
+ flushSync(()=>pageRoot.render(createElement('div',{key:++viewVersion},['terms','privacy'].includes(state.page)?createElement(SitePolicy,{privacy:state.page==='privacy'}):state.page==='warehouse'?createElement(Warehouse):state.page==='account'?createElement(TruckerAccount):state.page==='agreement'?createElement(BookingAgreement,{token:location.hash.slice(11)}):state.page==='home'?createElement(Landing):state.page==='track'?createElement(Tracking,{token:location.hash.startsWith('#track/')?location.hash.slice(7):''}):['truck-owners','transporters'].includes(state.page)?createElement(Services,{owner:state.page==='truck-owners',board:state.board}):null,createElement('div',{dangerouslySetInnerHTML:{__html:markup}}),state.page==='home'?createElement(HomeGuide):null)));
  localize(app);
 }
 async function refreshAdmin(options:{silent?:boolean}={}){
@@ -568,7 +569,7 @@ window.addEventListener('hashchange',navigate);
  localize(document.body);
  const initialHash=location.hash;
  const firstPage=initialHash.slice(1).split(/[/?]/)[0];
- if(['warehouse','account','track','driver','agreement','broker'].includes(firstPage)){
+ if(['terms','privacy','warehouse','account','track','driver','agreement','broker'].includes(firstPage)){
   void navigate();
   await refreshBoard(true);
  }else{

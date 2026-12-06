@@ -45,8 +45,8 @@ function quoteRows(dash){
  return dash.quotes.map(q=>{
  const l=dash.loads.find(x=>x.id===q.loadId),t=dash.trucks.find(x=>x.id===q.truckId);
  return '<tr><td><strong>'+esc(q.id)+'</strong><small>'+fmt(q.createdAt)+'</small></td>'+
-  '<td><strong>'+esc(l?.company||l?.contactName||q.loadId)+'</strong><small>'+esc(l?.origin||'—')+' → '+esc(l?.destination||'—')+'</small></td>'+
-  '<td><strong>'+esc(t?.company||t?.contactName||q.truckId)+'</strong><small>'+esc(t?.feet||'—')+' ft / '+esc(t?.capacityMt||'—')+' MT</small></td>'+
+  '<td><strong>'+esc(l?.company||l?.contactName||q.loadId)+'</strong><small>'+esc(l?.origin||'–')+' → '+esc(l?.destination||'–')+'</small></td>'+
+  '<td><strong>'+esc(t?.company||t?.contactName||q.truckId)+'</strong><small>'+esc(t?.feet||'–')+' ft / '+esc(t?.capacityMt||'–')+' MT</small></td>'+
   '<td>'+rupees(q.customerRate)+'</td><td>'+rupees(q.truckerRate)+'</td>'+
   '<td><span class="money">'+rupees(q.customerRate-q.truckerRate)+'</span><small>'+percent(q.customerRate-q.truckerRate,q.customerRate)+'</small></td>'+
   '<td>'+chip(q.status)+'</td>'+
@@ -79,7 +79,7 @@ export function applicationsTable(dash){
   const load=dash.loads.find(l=>l.id===a.loadId);
   const applicant=a.company||a.contactName;
   return '<tr><td><strong>'+esc(a.id)+'</strong><small>'+fmt(a.createdAt)+'</small></td>'+
-   '<td><strong>'+esc(load?.origin||'—')+' → '+esc(load?.destination||'—')+'</strong><small>'+esc(a.loadId)+'</small></td>'+
+   '<td><strong>'+esc(load?.origin||'–')+' → '+esc(load?.destination||'–')+'</strong><small>'+esc(a.loadId)+'</small></td>'+
    '<td><strong>'+esc(applicant)+'</strong><small>'+esc(a.contactName)+'</small></td>'+
    '<td>'+esc(a.feet)+' ft · '+esc(a.capacityMt)+' MT<small>'+esc(a.bodyType)+' · '+esc(a.origin)+'</small></td>'+
    '<td>'+chip(a.status)+'</td>'+
@@ -98,13 +98,13 @@ export function applicationDetail(dash,a){
  const title='Setu Supply Chain Solutions application '+a.id+' for '+a.loadId;
  const note='Hello '+a.contactName+', Setu Supply Chain Solutions regarding your truck application '+a.id+' for '+(load?.origin||'')+' to '+(load?.destination||'')+'.';
  return '<p class="fine">Applicant details are visible only to the broker. Verify the vehicle and available rate before confirming.</p>'+
-  details([['Application',a.id],['Customer load',a.loadId],['Pickup → destination',(load?.origin||'—')+' → '+(load?.destination||'—')],
-   ['Supplier',a.company||a.contactName],['Contact person',a.contactName],['Phone',a.phone],['Email',a.email||'—'],
+  details([['Application',a.id],['Customer load',a.loadId],['Pickup → destination',(load?.origin||'–')+' → '+(load?.destination||'–')],
+   ['Supplier',a.company||a.contactName],['Contact person',a.contactName],['Phone',a.phone],['Email',a.email||'–'],
    ['Truck location',a.origin],['Vehicle length',a.feet+' ft'],['Available payload',a.capacityMt+' MT'],
    ['Body type',a.bodyType],['Vehicle number',a.vehicleNo||'Not supplied'],
    ['Available date',fmt(a.availableFrom)],['Review status',a.status]])+
   (a.notes?'<div class="safety-note" style="margin-top:14px">'+esc(a.notes)+'</div>':'')+
-  '<div class="form-actions"><a class="btn small" href="tel:+'+esc(phone)+'">Call applicant ☎</a>'+
+  '<div class="form-actions"><a class="btn small" href="tel:+'+esc(phone)+'">Call applicant</a>'+
   '<a class="btn small" href="'+esc(whatsapp(a.phone,note))+'" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>'+
   (a.email?'<a class="btn small" href="'+esc(mailto(a.email,title,note))+'">Email ↗</a>':'')+'</div>'+
   '<div class="divider"></div><h3>Review application</h3><div class="form-actions">'+
@@ -118,19 +118,19 @@ export function brokerView(dash,tab='overview'){
  const s=dash.summary;
  const stat=(label,val,note)=>'<div class="stat"><small>'+label+'</small><strong>'+val+'</strong><span class="hint">'+note+'</span></div>';
  const panel=tab==='applications'?applicationsTable(dash):tab==='loads'?loadTable(dash):tab==='trucks'?truckTable(dash):tab==='quotes'?quoteTable(dash):tab==='trips'?tripsPanel(dash):tab==='requests'?driverRequestsPanel(dash):tab==='documents'?documentPanel(dash):summaryView(dash);
- return pageHeader('PRIVATE BROKER CONTROL CENTER','<span>SETU OPERATIONS.</span>','Your incoming customer demand, owner fleet availability, matches and quotations—under one private login.')+
+ return pageHeader('PRIVATE BROKER CONTROL CENTER','<span>SETU OPERATIONS.</span>','Your incoming customer demand, owner fleet availability, matches and quotations under one private login.')+
   '<div class="container admin-dashboard"><div class="admin-heading"><div><h2>Broker command center</h2><p>Private live workspace · Rates and contacts never appear on the public truck board.</p></div>'+btn('Export records ↓','export-data','','btn small')+btn('Sign out ↗','logout','','btn small')+'</div>'+
   '<div class="stat-strip">'+stat('Pending customer loads',s.openLoads,'New or quoted')+stat('Available trucks',s.availableTrucks,'Ready to match')+
   stat('Quotations in progress',s.activeQuotes,'Draft / sent')+stat('Accepted gross spread',rupees(s.expectedSpread),'Before operating costs')+'</div>'+
   toolbar([['overview','Overview'],['loads','Customer requests'],['applications','Load applications ('+(s.pendingApplications||0)+')'],['trucks','Truck availability'],['quotes','Quotations'],['trips','Live trips'],['requests','Driver requests'],['documents','Documents']],tab)+panel+'</div>';
 }
 const details=(items)=>'<div class="detail-grid">'+items.map(([label,value])=>'<div class="detail-box"><small>'+label+'</small><strong>'+
- (label==='Phone'&&value?'<a class="call-number" href="tel:+'+esc(digitsPhone(value))+'">+'+esc(digitsPhone(value))+' ☎</a>':esc(value??'—'))+
+ (label==='Phone'&&value?'<a class="call-number" href="tel:+'+esc(digitsPhone(value))+'">+'+esc(digitsPhone(value))+'</a>':esc(value??'–'))+
  '</strong></div>').join('')+'</div>';
 const contactActions=(phone,email,subject,note)=>'<div class="inline-actions" style="margin-top:18px">'+
  (email?'<a class="btn small" href="'+esc(mailto(email,subject,note))+'">Email contact ↗</a>':'')+
  (phone?'<a class="btn small" target="_blank" rel="noopener noreferrer" href="'+esc(whatsapp(phone,note))+'">WhatsApp ↗</a>':'')+
- (phone?'<a class="btn small" href="tel:+'+esc(digitsPhone(phone))+'">Call ☎</a>':'')+'</div>';
+ (phone?'<a class="btn small" href="tel:+'+esc(digitsPhone(phone))+'">Call</a>':'')+'</div>';
 export function loadDetail(l){
  const note='Hello '+l.contactName+', regarding your Setu Supply Chain Solutions load request '+l.id+' ('+l.origin+' to '+l.destination+').';
  return '<p class="fine">Customer details are private. Contact them only for an operationally relevant quote or booking follow-up.</p>'+
@@ -165,8 +165,8 @@ export function matchingView(result){
  btn('Prepare quote','quote-load-truck','data-load="'+esc(l.id)+'" data-truck="'+esc(t.id)+'"','btn primary small')+'</div>').join('')+'</div>';
 }
 export function manualQuoteForm(dash,loadId,truckId){
- const loads=dash.loads.filter(l=>l.status!=='closed').map(l=>[l.id,l.id+' — '+l.origin+' → '+l.destination+' ('+l.weightMt+' MT)']);
- const trucks=dash.trucks.filter(t=>t.status==='available').map(t=>[t.id,t.id+' — '+t.company+' · '+t.feet+' ft / '+t.capacityMt+' MT']);
+ const loads=dash.loads.filter(l=>l.status!=='closed').map(l=>[l.id,l.id+' · '+l.origin+' → '+l.destination+' ('+l.weightMt+' MT)']);
+ const trucks=dash.trucks.filter(t=>t.status==='available').map(t=>[t.id,t.id+' · '+t.company+' · '+t.feet+' ft / '+t.capacityMt+' MT']);
  if(!loads.length||!trucks.length)return '<div class="empty"><strong>Quotation needs both sides.</strong><p>Add an available truck and a customer load request first.</p></div>';
  return '<form id="quote-form"><div class="form-grid">'+
  field('Customer load','loadId',{options:loads,required:true,value:loadId||loads[0][0]})+
@@ -183,7 +183,7 @@ export function quoteMessage(q,l,lang='en'){
  const agreementLink=q.agreementToken?location.origin+location.pathname+'#agreement/'+q.agreementToken:'';
  const rate=Number(q.customerRate).toLocaleString('en-IN');
  if(lang==='hi')return [
-  'SETU SUPPLY CHAIN SOLUTIONS — माल ढुलाई का कोटेशन '+q.id,
+  'SETU SUPPLY CHAIN SOLUTIONS · माल ढुलाई का कोटेशन '+q.id,
   'लोड नंबर: '+l.id,
   'लोडिंग की जगह: '+l.origin,
   'अनलोडिंग की जगह: '+l.destination,
@@ -193,13 +193,13 @@ export function quoteMessage(q,l,lang='en'){
   'माल ढुलाई का भाड़ा: ₹'+rate,
   'कोटेशन मान्य तारीख: '+q.validUntil,
   'भाड़े की शर्तें: '+(q.terms||'बात करके तय होंगी'),
-  'अतिरिक्त जानकारी: '+(q.notes||'—'),
+  'अतिरिक्त जानकारी: '+(q.notes||'–'),
   'ट्रक की उपलब्धता, अंतिम पुष्टि और लिखित सहमति के बाद ही बुकिंग पक्की होगी।',
   agreementLink,
   'Setu Supply Chain Solutions'
  ].filter(Boolean).join('\n');
  return [
-  'SETU SUPPLY CHAIN SOLUTIONS — FREIGHT QUOTATION '+q.id,
+  'SETU SUPPLY CHAIN SOLUTIONS · FREIGHT QUOTATION '+q.id,
   'Load ref: '+l.id,
   'Origin: '+l.origin,
   'Destination: '+l.destination,
@@ -209,7 +209,7 @@ export function quoteMessage(q,l,lang='en'){
   'Freight quote: INR '+rate,
   'Valid until: '+q.validUntil,
   'Freight terms: '+(q.terms||'To be agreed in writing'),
-  'Remarks: '+(q.notes||'—'),
+  'Remarks: '+(q.notes||'–'),
   'Subject to truck availability, final confirmation and written agreement.',
   agreementLink,
   'Setu Supply Chain Solutions'
@@ -226,9 +226,9 @@ export function shareQuote(q,l,t,quoteLang='en'){
  btn('Copy quotation','copy-quote','data-id="'+esc(q.id)+'"','btn')+
  (l.email?'<a class="btn primary" href="'+esc(mailto(l.email,(quoteLang==='hi'?'माल ढुलाई का कोटेशन ':'Freight quotation ')+q.id+' | Setu Supply Chain Solutions',message))+'">Open email draft ↗</a>':'')+
  '<a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+esc(whatsapp(l.phone,message))+'">Open WhatsApp draft ↗</a>'+
- '<a class="btn small" href="tel:+'+esc(digitsPhone(l.phone))+'">Call customer ☎</a></div>'+
+ '<a class="btn small" href="tel:+'+esc(digitsPhone(l.phone))+'">Call customer</a></div>'+
  '<p class="fine" style="margin-top:13px">These actions open drafts or copy text. They do <strong>not</strong> send any message automatically. Mark as sent only after you actually share the quote. Truck owner buy-rate is deliberately excluded.</p>'+
  (q.status==='draft'?'<div class="form-actions">'+btn('Mark as shared','quote-status','data-id="'+esc(q.id)+'"','btn light')+'</div>':'')+
  (q.customerAgreement?'<p class="fine">Accepted by '+esc(q.customerAgreement.name)+' · '+esc(q.customerAgreement.at)+'</p>':'')+
- (q.status==='sent'?'<div class="form-actions">'+btn('Customer accepted — confirm placement','quote-accept','data-id="'+esc(q.id)+'"','btn primary')+btn('Customer declined','quote-decline','data-id="'+esc(q.id)+'"','btn danger')+'</div>':'');
+ (q.status==='sent'?'<div class="form-actions">'+btn('Customer accepted · confirm placement','quote-accept','data-id="'+esc(q.id)+'"','btn primary')+btn('Customer declined','quote-decline','data-id="'+esc(q.id)+'"','btn danger')+'</div>':'');
 }

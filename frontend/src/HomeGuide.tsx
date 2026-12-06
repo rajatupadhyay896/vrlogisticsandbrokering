@@ -1,11 +1,12 @@
 import {useSyncExternalStore} from 'react';
+import {TrackingExample} from './Services';
 import {getLanguage} from './i18n';
 
 const services = [
   {title:['Choose a truck','ट्रक चुनें'], body:['Compare available vehicles by route, body and payload. A review badge shows where a broker has checked a vehicle document.','रूट, बॉडी और वजन क्षमता देखकर गाड़ी चुनें। ब्रोकर ने वाहन का दस्तावेज़ जाँचा है तो लिस्टिंग पर उसका निशान दिखेगा।'],link:['Explore trucks','उपलब्ध ट्रक देखें'],href:'#find-trucks'},
   {title:['Get a freight quotation','भाड़ा पूछें'],body:['Share the pickup, destination, cargo weight and loading date. The freight desk confirms availability and sends a written rate.','माल कहाँ से उठेगा, कहाँ जाएगा, उसका वजन और लोडिंग की तारीख बताएँ। टीम उपलब्धता जाँचकर भाड़ा लिखकर भेजेगी।'],link:['Request a quote','कोटेशन माँगें'],href:'#post-load'},
   {title:['Follow a shipment','माल कहाँ पहुँचा, देखें'],body:['Open your customer link to see the latest driver check-in and progress from loading to delivery.','अपने ग्राहक लिंक पर ड्राइवर की सबसे ताज़ा जानकारी और लोडिंग से डिलीवरी तक की प्रगति देखें।'],link:['Open tracking','ट्रैकिंग खोलें'],href:'#track'},
-  {title:['Manage trip payments','ट्रिप का भुगतान'],body:['Truck owners can request an advance or balance through their driver link. The broker records receipts and payments against the trip.','ट्रक मालिक ड्राइवर लिंक से अग्रिम या बकाया भाड़ा माँग सकते हैं। ब्रोकर हर ट्रिप का की प्राप्त रकम और भुगतान दर्ज करता है।'],link:['Open driver portal','ड्राइवर पोर्टल खोलें'],href:'#driver'}
+  {title:['Manage trip payments','ट्रिप का भुगतान'],body:['Truck owners can request an advance or balance through their driver link. The broker records receipts and payments against the trip.','ट्रक मालिक ड्राइवर लिंक से अग्रिम या बकाया भाड़ा माँग सकते हैं। ब्रोकर हर ट्रिप की प्राप्त रकम और भुगतान दर्ज करता है।'],link:['Open driver portal','ड्राइवर पोर्टल खोलें'],href:'#driver'}
 ];
 const questions=[
   [['Who can use Setu?','सेतु किसके लिए है?'],['Transporters can request vehicles for a shipment. Truck owners can list their capacity or apply for an open load.','ट्रांसपोर्टर माल भेजने के लिए गाड़ी माँग सकते हैं। ट्रक मालिक अपनी गाड़ी दर्ज कर सकते हैं या उपलब्ध लोड के लिए आवेदन कर सकते हैं।']],
@@ -24,6 +25,7 @@ export function HomeGuide(){
     <section aria-labelledby="service-title"><h2 id="service-title">{['Freight services','माल ढुलाई सेवाएँ'][i]}</h2>
       <div className="guide-grid">{services.map(s=><article key={s.href}><h3>{s.title[i]}</h3><p>{s.body[i]}</p><a href={s.href}>{s.link[i]} ↗</a></article>)}</div>
     </section>
+    <TrackingExample/>
     <section aria-labelledby="faq-title" className="home-faq"><h2 id="faq-title">{['Booking questions','बुकिंग से जुड़े सवाल'][i]}</h2>
       <div>{questions.map(([q,a])=><details key={q[0]}><summary>{q[i]}</summary><p>{a[i]}</p></details>)}</div>
     </section></div>;
