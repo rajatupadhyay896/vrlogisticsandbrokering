@@ -82,3 +82,17 @@ Open the trucker account from the homepage or truck-owner page, verify a phone, 
 ## Customer acceptance
 
 Share the quotation privately using the broker desk, then mark it as shared. The customer opens the quotation-specific link, reviews the price, route, dates and broker-entered terms, and confirms with their name. The broker then confirms placement. Acceptance records a copy of the quoted terms, timestamp, name and consent version. Possession of the private link authorizes acceptance; it does not verify the signer's legal identity.
+
+### Activate and recover the broker authenticator
+
+Before deploying the MFA backend, generate a fresh 32-character Base32 setup key on your own computer:
+```sh
+python3 -c 'import base64,secrets; print(base64.b32encode(secrets.token_bytes(20)).decode())'
+```
+Enter it manually in your authenticator as a time-based account named Setu Broker.
+Save an offline recovery copy in a secure place. Set the same key as `BROKER_TOTP_SECRET`
+on the Spring Boot host. Keep it out of Git, Netlify frontend variables and chat.
+Deploy the frontend and backend together. Use the broker password and the current six-digit code to sign in.
+A previous password-only session will need to sign in again. Missing or malformed keys disable broker sign-in.
+If the phone is lost, an owner with backend-host access can provision a fresh key and restart all backend instances to revoke existing broker sessions.
+Secure that hosting account and its recovery email with separate MFA.

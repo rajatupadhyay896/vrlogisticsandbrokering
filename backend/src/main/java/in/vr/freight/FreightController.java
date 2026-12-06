@@ -22,9 +22,15 @@ public class FreightController extends Records {
   private final JdbcTemplate jdbc;
   private final String password;
 
-  public FreightController(JdbcTemplate jdbc, @Value("${BROKER_ADMIN_PASSWORD:}") String password) {
+  private final BrokerTotp secondFactor;
+  private final String sessionKey;
+
+  public FreightController(JdbcTemplate jdbc, @Value("${BROKER_ADMIN_PASSWORD:}") String password,
+      @Value("${BROKER_TOTP_SECRET:}") String secret) {
     this.jdbc = jdbc;
     this.password = password;
+    this.secondFactor = new BrokerTotp(secret);
+    this.sessionKey = digest("broker-mfa-v1:" + digest(password) + ":" + digest(secret));
   }
 
   private boolean configured() {
@@ -49,13 +55,13 @@ public class FreightController extends Records {
             .findFirst()
             .orElse("");
     boolean ok =
-        !token.isBlank()
+        configured() && secondFactor.configured() && !token.isBlank()
             && Boolean.TRUE.equals(
                 jdbc.queryForObject(
                     "select exists(select 1 from broker_session where fingerprint=? and"
                         + " expires_at>now())",
                     Boolean.class,
-                    digest(token + ":" + password)));
+                    digest(token + ":" + sessionKey)));
     check(ok, "Sign in to access brokerage records.", 401);
   }
 
@@ -158,17 +164,20 @@ public class FreightController extends Records {
   ResponseEntity<?> login(HttpServletRequest req) throws IOException {
     origin(req);
     ready();
+    check(secondFactor.configured(), "Broker sign-in is unavailable.", 503);
     ObjectNode b = body(req, 16000);
     // Lock the account row so concurrent attempts on different servers share one limit.
     var guard = jdbc.queryForMap("""
-        select case when window_start > clock_timestamp() - interval '10 minutes'
+        select last_totp_step, case when window_start > clock_timestamp() - interval '10 minutes'
                     then failures else 0 end as recent,
                greatest(0, ceil(extract(epoch from blocked_until - clock_timestamp())))::int as wait
         from broker_login_guard where id=1 for update
         """);
     int wait = ((Number) guard.get("wait")).intValue();
     if (wait > 0) return cooldown(wait);
-    if (!MessageDigest.isEqual(
+    long acceptedStep = secondFactor.acceptedStep(s(b, "code"), java.time.Instant.now().getEpochSecond(),
+        ((Number) guard.get("last_totp_step")).longValue());
+    if (acceptedStep < 0 || !MessageDigest.isEqual(
         digest(password).getBytes(StandardCharsets.US_ASCII),
         digest(s(b, "password")).getBytes(StandardCharsets.US_ASCII))) {
       int failures = ((Number) guard.get("recent")).intValue() + 1;
@@ -183,16 +192,16 @@ public class FreightController extends Records {
         org.slf4j.LoggerFactory.getLogger(FreightController.class).warn("Broker login cooldown started");
         return cooldown(600);
       }
-      return result(401).body(obj("error", "Incorrect password."));
+      return result(401).body(obj("error", "Incorrect password or authenticator code."));
     }
-    jdbc.update("update broker_login_guard set failures=0, blocked_until=null where id=1");
+    jdbc.update("update broker_login_guard set failures=0, blocked_until=null, last_totp_step=? where id=1", acceptedStep);
     String token = Trips.token();
     jdbc.update("delete from broker_session where expires_at<=now()");
     jdbc.update(
-        "insert into broker_session values (?,now()+interval '7 days')",
-        digest(token + ":" + password));
+        "insert into broker_session values (?,now()+interval '8 hours')",
+        digest(token + ":" + sessionKey));
     return result(200)
-        .header("Set-Cookie", cookie(req, token, 604800).toString())
+        .header("Set-Cookie", cookie(req, token, 28800).toString())
         .body(obj("authenticated", true));
   }
 
@@ -208,7 +217,7 @@ public class FreightController extends Records {
       if (c.getName().equals("broker_session"))
         jdbc.update(
             "delete from broker_session where fingerprint=?",
-            digest(c.getValue() + ":" + password));
+            digest(c.getValue() + ":" + sessionKey));
     return result(200)
         .header("Set-Cookie", cookie(req, "", 0).toString())
         .body(obj("success", true));

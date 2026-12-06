@@ -43,3 +43,5 @@ UPDATE broker_state SET records=jsonb_set(records,'{trips}',(
   FROM jsonb_array_elements(records->'trips') WITH ORDINALITY AS t(trip,ord)))
 WHERE EXISTS (SELECT 1 FROM jsonb_array_elements(records->'trips') trip
   WHERE trip ? 'trackingToken' AND NOT trip ? 'trackingExpiresAt');
+
+ALTER TABLE broker_login_guard ADD COLUMN IF NOT EXISTS last_totp_step bigint NOT NULL DEFAULT -1;
