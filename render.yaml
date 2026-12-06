@@ -25,3 +25,5 @@ services:
         sync: false
       - key: BROKER_ADMIN_PASSWORD
         sync: false
+      - key: BROKER_TOTP_SECRET
+        sync: false

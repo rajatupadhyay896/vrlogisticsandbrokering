@@ -4,7 +4,7 @@ English and Hindi freight brokerage for truck owners, customers, drivers and the
 
 ## Start the complete app
 
-Set DATABASE_PASSWORD and BROKER_ADMIN_PASSWORD in a local .env file. Choose a broker password of at least 12 characters. Run:
+Set DATABASE_PASSWORD and BROKER_ADMIN_PASSWORD in a local .env file. For broker login, provision BROKER_TOTP_SECRET using the authenticator steps in DEPLOY_FREE.md. Choose a broker password of at least 12 characters. Run:
 
 ```sh
 docker compose up --build
@@ -22,7 +22,7 @@ Run npm run build to type-check and build the frontend. To exercise the freight 
 TEST_API=http://127.0.0.1:8080 node --test tests/booking.test.mjs
 ```
 
-The test reads BROKER_ADMIN_PASSWORD from the environment and creates sample records, payments and a document.
+The test reads BROKER_ADMIN_PASSWORD and the disposable server’s BROKER_TOTP_SECRET from the environment and creates sample records, payments and a document.
 
 ## Brokerage workflows
 

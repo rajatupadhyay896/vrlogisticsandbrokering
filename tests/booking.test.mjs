@@ -1,10 +1,30 @@
 import test from 'node:test';
+import {createHmac} from 'node:crypto';
 import assert from 'node:assert/strict';
 const base=process.env.TEST_API;
 if(!base || new URL(base).hostname!=='127.0.0.1')throw Error('Set TEST_API to a disposable loopback Spring Boot instance');
 
 test('Spring Boot with PostgreSQL handles a booking from enquiry through POD and final settlement',async()=>{
-  const env={BROKER_ADMIN_PASSWORD:process.env.BROKER_ADMIN_PASSWORD};
+  const password=process.env.BROKER_ADMIN_PASSWORD;
+  const secret=process.env.BROKER_TOTP_SECRET;
+  assert.match(secret || '', /^[A-Z2-7]{32}$/);
+  const bits=Array.from(secret,c=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c).toString(2).padStart(5,'0')).join('');
+  const key=Buffer.from(bits.match(/.{8}/g).map(byte=>parseInt(byte,2)));
+  let previousStep=0;
+  async function brokerLogin(){
+    let step=Math.floor(Date.now()/30000);
+    while(step<=previousStep){
+      await new Promise(resolve=>setTimeout(resolve,500));
+      step=Math.floor(Date.now()/30000);
+    }
+    previousStep=step;
+    const counter=Buffer.alloc(8);
+    counter.writeBigUInt64BE(BigInt(step));
+    const hash=createHmac('sha1',key).update(counter).digest();
+    const code=((hash.readUInt32BE(hash[19]&15)&0x7fffffff)%1000000).toString().padStart(6,'0');
+    await call('POST','admin/login',{password,code});
+    await call('POST','admin/login',{password,code},401);
+  }
   let cookie='';
   async function call(method,path,body,status=200){
     const req=new Request(base+'/api/freight/'+path,{method,headers:{'Content-Type':'application/json',cookie},
@@ -31,7 +51,8 @@ test('Spring Boot with PostgreSQL handles a booking from enquiry through POD and
       assert.equal(Object.hasOwn(listing,field),false,'private field on public board: '+field);
     }
   }
-  await call('POST','admin/login',{password:env.BROKER_ADMIN_PASSWORD});
+  await call('POST','admin/login',{password},401);
+  await brokerLogin();
   await call('PATCH','admin/applications/'+apl+'/status',{status:'shortlisted'});
   assert.equal((await call('GET','admin/matches/'+load)).matches[0].id,truck);
   const quote=(await call('POST','admin/quotes',{loadId:load,truckId:truck,customerRate:45000,truckerRate:42000,validUntil:date},201)).quote;
@@ -131,7 +152,7 @@ test('Spring Boot with PostgreSQL handles a booking from enquiry through POD and
   const previousLink={previousToken:secondTrip.token};
   await call('POST',replaceDriver,previousLink,401);
   await call('DELETE',broker+'/tracking-link',undefined,401);
-  await call('POST','admin/login',{password:env.BROKER_ADMIN_PASSWORD});
+  await brokerLogin();
   await call('DELETE',broker+'/tracking-link');
   await call('GET','public/tracking/'+trackingToken,undefined,404);
   const replacement=await call('POST',broker+'/tracking-link',{});

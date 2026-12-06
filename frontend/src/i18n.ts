@@ -1,5 +1,8 @@
 /* Setu Supply Chain Solutions bilingual interface. Static English source remains the canonical UI and data schema. */
 const translations = {
+  "Authenticator code":"ऑथेंटिकेटर ऐप का कोड",
+  "Incorrect password or authenticator code.":"पासवर्ड या ऑथेंटिकेटर कोड गलत है।",
+  "Broker sign-in is unavailable.":"अभी ब्रोकर लॉग इन उपलब्ध नहीं है।",
   "Terms of Service":"सेवा की शर्तें",
   "Privacy Policy":"गोपनीयता नीति",
   "Bank reference or receipt number":"बैंक लेनदेन या रसीद का नंबर",
